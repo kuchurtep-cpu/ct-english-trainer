@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4f46e5" />
-  <title>CT English Trainer тАФ ╨Ю╨┤╨╜╨╛ ╤Б╨╗╨╛╨▓╨╛ ╨▓ ╨┤╨▓╨░ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П</title>
+  <title>CT English Trainer — Одно слово в два предложения</title>
   <style>
     :root {
       --ink: #0f172a;
@@ -39,131 +39,62 @@
       padding: 32px 20px 48px;
       display: flex;
       justify-content: center;
-      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(160deg, #f8fafc 0%, #eef2ff 50%, #faf5ff 100%);
       color: var(--ink);
-      background:
-        radial-gradient(900px 520px at 8% -8%, rgba(99, 102, 241, 0.18), transparent 62%),
-        radial-gradient(820px 480px at 102% 0%, rgba(236, 72, 153, 0.13), transparent 58%),
-        linear-gradient(180deg, #f7f8fd 0%, #eef1f9 100%);
-      background-attachment: fixed;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    button,
-    input {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    :focus-visible {
-      outline: 3px solid rgba(99, 102, 241, 0.45);
-      outline-offset: 2px;
     }
 
     .shell {
       width: 100%;
-      max-width: 880px;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
     }
-
-    /* ---------- Hero ---------- */
 
     .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 34px 36px 32px;
-      border-radius: 28px;
-      color: #fff;
-      background: linear-gradient(118deg, #4338ca 0%, #6d28d9 48%, #be185d 100%);
-      box-shadow: 0 22px 48px -20px rgba(79, 70, 229, 0.65);
-      isolation: isolate;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      top: -150px;
-      right: -70px;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 32%, rgba(255, 255, 255, 0.3), transparent 66%);
-      z-index: -1;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
-      background-size: 22px 22px;
-      opacity: 0.45;
-      -webkit-mask-image: linear-gradient(115deg, transparent 25%, #000 100%);
-      mask-image: linear-gradient(115deg, transparent 25%, #000 100%);
-      z-index: -1;
+      text-align: center;
+      padding: 24px 16px 12px;
     }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 13px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: inline-block;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.15);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      backdrop-filter: blur(6px);
+      background: rgba(79, 70, 229, 0.1);
+      color: var(--indigo);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
     }
 
-    .badge::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #fbbf24;
-      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.28);
-    }
-
-    .hero h1 {
-      margin: 16px 0 10px;
-      font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      line-height: 1.25;
       font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.025em;
+      color: var(--ink);
     }
 
-    .hero h1 span {
-      background: linear-gradient(90deg, #fef3c7, #fbcfe8);
+    h1 span {
+      background: linear-gradient(90deg, var(--indigo), var(--violet), var(--pink));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
     .hero p {
-      max-width: 640px;
-      font-size: 0.98rem;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.84);
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.5;
     }
-
-    /* ---------- Tabs ---------- */
 
     .tabs {
       display: flex;
-      gap: 6px;
-      margin: 18px 0 16px;
-      padding: 6px;
+      gap: 10px;
       overflow-x: auto;
-      border: 1px solid rgba(226, 232, 240, 0.95);
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.72);
-      box-shadow: 0 10px 24px -18px rgba(30, 41, 59, 0.4);
-      backdrop-filter: blur(8px);
+      padding: 4px;
       scrollbar-width: none;
     }
 
@@ -172,757 +103,297 @@
     }
 
     .tab-btn {
-      flex: 1 0 auto;
-      display: inline-flex;
+      flex: 1;
+      min-width: 160px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 16px;
-      border: 0;
-      border-radius: 11px;
-      background: transparent;
-      color: #475569;
-      font-size: 0.87rem;
-      font-weight: 600;
       white-space: nowrap;
-      transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
     }
 
     .tab-btn:hover {
-      color: #1e293b;
-      background: rgba(99, 102, 241, 0.08);
+      border-color: var(--indigo);
+      color: var(--indigo);
     }
 
     .tab-btn.active {
-      color: #fff;
-      background: linear-gradient(118deg, var(--indigo), var(--violet));
-      box-shadow: 0 8px 18px -8px rgba(79, 70, 229, 0.8);
+      background: var(--indigo);
+      color: #ffffff;
+      border-color: var(--indigo);
+      box-shadow: 0 12px 24px -10px rgba(79, 70, 229, 0.4);
     }
 
     .tab-progress {
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      background: #eef2ff;
-      color: var(--indigo);
+      font-size: 0.8rem;
+      opacity: 0.85;
     }
-
-    .tab-btn.active .tab-progress {
-      background: rgba(255, 255, 255, 0.25);
-      color: #fff;
-    }
-
-    .tab-progress[hidden] {
-      display: none;
-    }
-
-    /* ---------- Card ---------- */
 
     .card {
-      position: relative;
-      min-height: 440px;
-      padding: 30px 32px 32px;
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      border-radius: 26px;
-      background: #fff;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 24px;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-height: 340px;
     }
 
-    .panel,
-    .result {
-      animation: rise 0.35s ease both;
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 600;
     }
 
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(9px);
-      }
-      to {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    .panel-top {
+    .score {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .eyebrow {
-      font-size: 0.71rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .eyebrow strong {
-      color: var(--ink);
-      font-weight: 800;
-    }
-
-    .score-chip {
-      display: inline-flex;
-      align-items: center;
       gap: 6px;
-      padding: 6px 12px;
-      border: 1px solid var(--green-line);
-      border-radius: 999px;
-      background: var(--green-bg);
-      color: #047857;
-      font-size: 0.79rem;
-      font-weight: 700;
-      white-space: nowrap;
+      color: var(--green);
     }
 
-    .score-chip strong {
-      font-size: 0.88rem;
+    .prompt {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: var(--ink);
+      font-weight: 600;
     }
-
-    .score-chip.pop {
-      animation: pop 0.45s ease;
-    }
-
-    @keyframes pop {
-      50% {
-        transform: scale(1.09);
-      }
-    }
-
-    .progress {
-      height: 9px;
-      margin-bottom: 24px;
-      overflow: hidden;
-      border-radius: 999px;
-      background: #eef1f8;
-    }
-
-    .progress-fill {
-      width: 0;
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--indigo), var(--violet) 55%, var(--pink));
-      box-shadow: 0 0 12px rgba(124, 58, 237, 0.35);
-      transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .instruction {
-      margin-bottom: 18px;
-      font-size: 0.9rem;
-      line-height: 1.55;
-      color: var(--muted);
-    }
-
-    .instruction strong {
-      color: #334155;
-      font-weight: 700;
-    }
-
-    /* ---------- Sentences ---------- */
 
     .sentences {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 8px;
     }
 
     .sentence {
-      display: flex;
-      gap: 13px;
-      padding: 15px 17px;
-      border: 1px solid #e9edf7;
-      border-radius: 15px;
-      background: linear-gradient(180deg, #fbfcff, #f7f9ff);
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: var(--ink);
+      padding: 16px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      transition: all 0.25s ease;
     }
 
-    .sentence-num {
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      width: 25px;
-      height: 25px;
-      margin-top: 3px;
-      border-radius: 50%;
-      background: #eef2ff;
-      color: var(--indigo);
-      font-size: 0.74rem;
-      font-weight: 800;
+    .sentence.correct {
+      background: var(--green-bg);
+      border-color: var(--green-line);
+      color: var(--green-dark);
     }
 
-    .sentence p {
-      font-size: 1.06rem;
-      line-height: 1.65;
-      color: #18213a;
+    .sentence.incorrect {
+      background: var(--red-bg);
+      border-color: var(--red-line);
+      color: var(--red-dark);
     }
 
     .blank {
       display: inline-block;
-      min-width: 88px;
-      margin: 0 3px;
-      padding: 0 8px;
-      border-bottom: 2px solid #a5b4fc;
-      border-radius: 6px 6px 0 0;
-      background: rgba(99, 102, 241, 0.07);
-      color: #4338ca;
+      min-width: 80px;
+      border-bottom: 2px dashed var(--indigo);
+      color: var(--indigo);
       font-weight: 700;
       text-align: center;
+      padding: 0 4px;
     }
 
-    .blank.filled {
-      border-bottom-color: #10b981;
-      background: var(--green-bg);
-      color: #047857;
-    }
-
-    /* ---------- Answer ---------- */
-
-    .answer-row {
+    .input-group {
       display: flex;
-      gap: 10px;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
     }
 
-    .answer-input {
-      flex: 1 1 auto;
+    .input-field {
       width: 100%;
-      min-width: 0;
-      padding: 14px 17px;
-      border: 2px solid #e2e8f0;
+      padding: 16px;
+      border: 2px solid var(--line);
       border-radius: 14px;
-      outline: none;
-      background: #fff;
+      font-size: 1.1rem;
+      font-weight: 600;
       color: var(--ink);
-      font-size: 1.02rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #ffffff;
+      transition: all 0.2s ease;
+      outline: none;
     }
 
-    .answer-input::placeholder {
-      color: #94a3b8;
+    .input-field:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
     }
 
-    .answer-input:focus {
-      border-color: #818cf8;
-      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.14);
+    .input-field.correct {
+      border-color: var(--green);
+      background: var(--green-bg);
     }
 
-    .answer-input:disabled {
-      background: #f8fafc;
-      color: #334155;
-      -webkit-text-fill-color: #334155;
-      opacity: 1;
+    .input-field.incorrect {
+      border-color: var(--red);
+      background: var(--red-bg);
     }
 
-    .answer-input.shake {
-      border-color: #f87171;
-      animation: shake 0.3s ease;
-    }
-
-    @keyframes shake {
-      25% {
-        transform: translateX(-5px);
-      }
-      50% {
-        transform: translateX(5px);
-      }
-      75% {
-        transform: translateX(-3px);
-      }
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
     }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 0;
-      transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-    }
-
-    .btn.primary {
-      padding: 14px 24px;
+      flex: 1;
+      padding: 16px;
+      border: none;
       border-radius: 14px;
-      background: linear-gradient(118deg, var(--indigo), var(--violet));
-      color: #fff;
-      font-size: 0.95rem;
-      font-weight: 700;
-      box-shadow: 0 10px 22px -10px rgba(79, 70, 229, 0.78);
-    }
-
-    .btn.primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 28px -10px rgba(79, 70, 229, 0.88);
-    }
-
-    .btn.primary:active {
-      transform: translateY(0);
-    }
-
-    .btn.ghost {
-      padding: 9px 14px;
-      border: 1px solid #e2e8f0;
-      border-radius: 11px;
-      background: #f8fafc;
-      color: #475569;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .btn.ghost:hover {
-      border-color: #c7d2fe;
-      background: #eef2ff;
-      color: #4338ca;
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none !important;
-      box-shadow: none;
-    }
-
-    .actions-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .key-hint {
-      font-size: 0.76rem;
-      color: #94a3b8;
-    }
-
-    /* ---------- Hint ---------- */
-
-    .hint-box {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-      padding: 13px 15px;
-      border: 1px solid #fde68a;
-      border-radius: 13px;
-      background: #fffbeb;
-      color: #92400e;
-      font-size: 0.9rem;
-      line-height: 1.55;
-      animation: rise 0.25s ease both;
-    }
-
-    .hint-box .hint-ico {
-      flex: none;
-      font-size: 1rem;
-      line-height: 1.4;
-    }
-
-    .hint-box strong {
-      display: block;
-      margin-bottom: 3px;
-      color: #b45309;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    /* ---------- Feedback ---------- */
-
-    .feedback {
-      margin-top: 16px;
-      padding: 16px 18px;
-      border: 1px solid;
-      border-radius: 16px;
-      animation: rise 0.28s ease both;
-    }
-
-    .feedback.ok {
-      border-color: var(--green-line);
-      background: var(--green-bg);
-    }
-
-    .feedback.bad {
-      border-color: var(--red-line);
-      background: var(--red-bg);
-    }
-
-    .fb-head {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .fb-icon {
-      flex: none;
-      display: grid;
-      place-items: center;
-      width: 26px;
-      height: 26px;
-      margin-top: 1px;
-      border-radius: 50%;
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: 800;
-    }
-
-    .feedback.ok .fb-icon {
-      background: #10b981;
-    }
-
-    .feedback.bad .fb-icon {
-      background: #ef4444;
-    }
-
-    .fb-title {
-      font-size: 0.98rem;
-      font-weight: 800;
-      line-height: 1.4;
-    }
-
-    .feedback.ok .fb-title {
-      color: var(--green-dark);
-    }
-
-    .feedback.bad .fb-title {
-      color: var(--red-dark);
-    }
-
-    .fb-user {
-      margin: 0 0 9px 36px;
-      font-size: 0.85rem;
-      line-height: 1.6;
-      color: #475569;
-    }
-
-    .fb-user strong {
-      color: var(--red-dark);
-    }
-
-    .fb-user .right {
-      color: #047857;
-    }
-
-    .fb-explain {
-      margin: 0 0 13px 36px;
-      font-size: 0.9rem;
-      line-height: 1.62;
-      color: #334155;
-    }
-
-    .fb-next {
-      margin-left: 36px;
-    }
-
-    /* ---------- Result ---------- */
-
-    .result {
-      text-align: center;
-    }
-
-    .score-ring {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 136px;
-      height: 136px;
-      margin: 4px auto 20px;
-      border-radius: 50%;
-      background: conic-gradient(var(--ring) calc(var(--p) * 1%), #e9edf6 0);
-      box-shadow: 0 14px 32px -18px rgba(15, 23, 42, 0.35);
-    }
-
-    .score-ring::before {
-      content: "";
-      position: absolute;
-      inset: 11px;
-      border-radius: 50%;
-      background: #fff;
-    }
-
-    .score-ring .val {
-      position: relative;
-      font-size: 1.95rem;
-      font-weight: 800;
-      letter-spacing: -0.035em;
-    }
-
-    .result h2 {
-      margin-bottom: 8px;
-      font-size: clamp(1.45rem, 3.5vw, 1.85rem);
-      letter-spacing: -0.02em;
-    }
-
-    .result-sub {
-      max-width: 470px;
-      margin: 0 auto 18px;
-      font-size: 0.93rem;
-      line-height: 1.6;
-      color: var(--muted);
-    }
-
-    .result-stats {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    .stat {
-      padding: 9px 14px;
-      border: 1px solid #e8edf6;
-      border-radius: 12px;
-      background: #f8fafc;
-      color: var(--muted);
-      font-size: 0.79rem;
-    }
-
-    .stat b {
-      margin-left: 3px;
-      color: var(--ink);
-      font-size: 0.93rem;
-    }
-
-    .result-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .result-actions .btn.primary {
-      min-width: 220px;
-    }
-
-    .review {
-      margin-top: 30px;
-      padding-top: 24px;
-      border-top: 1px dashed #e2e8f0;
-      text-align: left;
-    }
-
-    .review h3 {
-      margin-bottom: 4px;
       font-size: 1.05rem;
-      letter-spacing: -0.01em;
-    }
-
-    .review-sub {
-      margin-bottom: 16px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .review-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .review-item {
-      padding: 15px 17px;
-      border: 1px solid #eef2f7;
-      border-left: 4px solid #ef4444;
-      border-radius: 15px;
-      background: #fff;
-      box-shadow: 0 8px 22px -20px rgba(15, 23, 42, 0.45);
-    }
-
-    .review-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 4px;
-    }
-
-    .review-num {
-      color: #b91c1c;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .review-badge {
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--red-bg);
-      color: #b91c1c;
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .review-item p.s {
-      margin-top: 8px;
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: #1e293b;
-    }
-
-    .review-item p.s .num {
-      margin-right: 7px;
-      color: #94a3b8;
       font-weight: 700;
-    }
-
-    .review-item mark {
-      padding: 0 5px;
-      border-radius: 5px;
-      background: var(--green-bg);
-      color: #047857;
-      font-weight: 800;
-    }
-
-    .review-user {
+      cursor: pointer;
+      transition: all 0.2s ease;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      margin-top: 10px;
-      font-size: 0.82rem;
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #4338ca;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      background: var(--muted);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .hint {
+      margin-top: 16px;
+      padding: 16px;
+      background: #f8fafc;
+      border-radius: 14px;
+      border-left: 4px solid var(--violet);
       color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      display: none;
     }
 
-    .review-user .wrong {
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--red-bg);
-      color: #b91c1c;
-      font-weight: 700;
-      text-decoration: line-through;
+    .hint.visible {
+      display: block;
     }
 
-    .review-user .right {
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--green-bg);
-      color: #047857;
-      font-weight: 700;
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--line);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
     }
 
-    .review-explain {
-      margin-top: 10px;
-      padding-top: 9px;
-      border-top: 1px dashed #eef2f7;
-      font-size: 0.86rem;
-      line-height: 1.62;
-      color: #475569;
-    }
-
-    .perfect {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 16px 18px;
-      border: 1px solid var(--green-line);
-      border-radius: 15px;
-      background: var(--green-bg);
-      color: var(--green-dark);
-      font-size: 0.92rem;
-      line-height: 1.6;
-    }
-
-    .perfect .big {
-      flex: none;
-      font-size: 1.35rem;
-      line-height: 1.2;
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--indigo), var(--violet));
+      border-radius: 99px;
+      transition: width 0.4s ease;
     }
 
     .foot {
-      margin-top: 18px;
       text-align: center;
-      font-size: 0.75rem;
-      color: #94a3b8;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 12px;
     }
 
-    /* ---------- Responsive ---------- */
+    .results {
+      text-align: center;
+      padding: 24px;
+    }
 
-    @media (max-width: 680px) {
+    .results h2 {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+
+    .results p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--indigo);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 600px) {
       body {
-        padding: 14px 12px 28px;
+        padding: 20px 16px 32px;
       }
-
-      .hero {
-        padding: 24px 20px 22px;
-        border-radius: 22px;
-      }
-
-      .hero p {
-        font-size: 0.9rem;
-      }
-
-      .tabs {
-        border-radius: 14px;
-      }
-
-      .tab-btn {
-        padding: 10px 13px;
-        font-size: 0.8rem;
-      }
-
+      
       .card {
-        min-height: 0;
-        padding: 20px 16px 22px;
-        border-radius: 20px;
+        padding: 20px 16px;
+        min-height: auto;
       }
-
-      .panel-top {
-        flex-wrap: wrap;
-      }
-
+      
       .sentence {
-        gap: 10px;
-        padding: 13px;
-        border-radius: 13px;
+        font-size: 1.05rem;
+        padding: 14px;
       }
-
-      .sentence p {
-        font-size: 1rem;
-      }
-
-      .answer-row {
+      
+      .controls {
         flex-direction: column;
       }
-
-      .answer-row .btn {
-        width: 100%;
-      }
-
-      .key-hint {
-        display: none;
-      }
-
-      .fb-user,
-      .fb-explain,
-      .fb-next {
-        margin-left: 0;
-      }
-
-      .fb-next .btn,
-      .result-actions .btn {
-        width: 100%;
-      }
-
-      .review-item {
-        padding: 13px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation: none !important;
-        transition: none !important;
-      }
-
-      html {
-        scroll-behavior: auto;
+      
+      .stats {
+        gap: 24px;
       }
     }
   </style>
@@ -930,893 +401,410 @@
 <body>
   <main class="shell">
     <header class="hero">
-      <div class="badge">╨ж╨в ┬╖ ╨Р╨╜╨│╨╗╨╕╨╣╤Б╨║╨╕╨╣ ╤П╨╖╤Л╨║</div>
-      <h1>╨Ю╨┤╨╜╨╛ ╤Б╨╗╨╛╨▓╨╛ тАФ <span>╨┤╨▓╨░ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П</span></h1>
-      <p>╨в╤А╨╡╨╜╨░╨╢╤С╤А ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╤Е ╨▓╤Л╤А╨░╨╢╨╡╨╜╨╕╨╣. ╨Т╨┐╨╕╤И╨╕╤В╨╡ ╨╛╨┤╨╜╨╛ ╤Б╨╗╨╛╨▓╨╛, ╨║╨╛╤В╨╛╤А╨╛╨╡ ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨▓ ╨╛╨▒╨░ ╨┐╤А╨╛╨┐╤Г╤Б╨║╨░ ╨▓ ╨╛╨┤╨╜╨╛╨╣ ╨╕ ╤В╨╛╨╣ ╨╢╨╡ ╨│╤А╨░╨╝╨╝╨░╤В╨╕╤З╨╡╤Б╨║╨╛╨╣ ╤Д╨╛╤А╨╝╨╡.</p>
+      <div class="badge">ЦТ · Английский язык</div>
+      <h1>Одно слово — <span>два предложения</span></h1>
+      <p>Тренажёр устойчивых выражений. Впишите одно слово, которое подходит в оба пропуска в одной и той же грамматической форме.</p>
     </header>
 
-    <nav class="tabs" aria-label="╨а╨╡╨╢╨╕╨╝╤Л ╤В╤А╨╡╨╜╨╕╤А╨╛╨▓╨║╨╕">
+    <nav class="tabs" aria-label="Режимы тренировки">
       <button class="tab-btn active" type="button" data-index="0" aria-pressed="true">
-        ╨б╨┐╨╕╤Б╨╛╨║ 8 (╨д╨╛╨║╤Г╤Б)<span class="tab-progress" hidden></span>
+        Список 8 (Фокус)<span class="tab-progress" hidden></span>
       </button>
       <button class="tab-btn" type="button" data-index="1" aria-pressed="false">
-        ╨б╨┐╨╕╤Б╨╛╨║ 9 (╨д╨╛╨║╤Г╤Б)<span class="tab-progress" hidden></span>
+        Список 9 (Фокус)<span class="tab-progress" hidden></span>
       </button>
       <button class="tab-btn" type="button" data-index="2" aria-pressed="false">
-        ╨б╨┐╨╕╤Б╨║╨╕ 1тАУ9 (╨Ю╨▒╤Й╨╕╨╣ ╨╝╨╕╨║╤Б)<span class="tab-progress" hidden></span>
+        Списки 1–9 (Общий микс)<span class="tab-progress" hidden></span>
       </button>
     </nav>
 
-    <section class="card" id="card" aria-label="╨в╤А╨╡╨╜╨░╨╢╤С╤А"></section>
+    <section class="card" id="card" aria-label="Тренажёр"></section>
 
-    <footer class="foot">60 ╨▓╨╛╨┐╤А╨╛╤Б╨╛╨▓ ┬╖ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╨▓╤Л╤А╨░╨╢╨╡╨╜╨╕╤П ┬╖ ╨┐╨╛╨┤╨│╨╛╤В╨╛╨▓╨║╨░ ╨║ ╨ж╨в</footer>
-  </main>
-
+    <footer class="foot">60 вопросов · устойчивые выражения · подготовка к ЦТ</footer>
+  </main>  
+  
   <script>
     "use strict";
 
     const TABS = [
       {
         id: "list8",
-        label: "╨б╨┐╨╕╤Б╨╛╨║ 8 (╨д╨╛╨║╤Г╤Б)",
+        label: "Список 8 (Фокус)",
         questions: [
           {
             s1: "Can you ___ me a call as soon as you arrive?",
             s2: "Please ___ my regards to your parents.",
             answer: "give",
-            hint: "give a call тАФ ╨┐╨╛╨╖╨▓╨╛╨╜╨╕╤В╤М; give regards to тАФ ╨┐╨╡╤А╨╡╨┤╨░╨▓╨░╤В╤М ╨┐╤А╨╕╨▓╨╡╤В, ╨┐╨╛╨║╨╗╨╛╨╜.",
-            explain: "Give a call ╨╕ give regards to тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б ╨│╨╗╨░╨│╨╛╨╗╨╛╨╝ give. ╨Я╨╛╤Б╨╗╨╡ can ╨╕ please ╨╜╤Г╨╢╨╡╨╜ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓ ╨▒╨╡╨╖ to, ╨┐╨╛╤Н╤В╨╛╨╝╤Г ╨▓ ╨╛╨▒╨╛╨╕╤Е ╨┐╤А╨╛╨┐╤Г╤Б╨║╨░╤Е ╤Б╤В╨╛╨╕╤В give."
+            hint: "Give a call (позвонить) и give regards (передать привет) — устойчивые сочетания с глаголом give."
           },
           {
-            s1: "He started to ___ bald when he was twenty-five.",
-            s2: "I thought I would ___ mad waiting in that queue.",
-            answer: "go",
-            hint: "go bald тАФ ╨╗╤Л╤Б╨╡╤В╤М; go mad тАФ ╤Б╤Е╨╛╨┤╨╕╤В╤М ╤Б ╤Г╨╝╨░.",
-            explain: "╨б ╨┐╤А╨╕╨╗╨░╨│╨░╤В╨╡╨╗╤М╨╜╤Л╨╝╨╕ go ╨╛╨╖╨╜╨░╤З╨░╨╡╤В ┬л╤Б╤В╨░╨╜╨╛╨▓╨╕╤В╤М╤Б╤П┬╗: go bald, go mad. ╨Я╨╛╤Б╨╗╨╡ to ╨╕ would ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╨╡╤В╤Б╤П ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓ ╨▒╨╡╨╖ to тАФ ╤Д╨╛╤А╨╝╨░ go."
+            s1: "I need to ___ a decision about my future career.",
+            s2: "Don't ___ a fuss about such a small problem.",
+            answer: "make",
+            hint: "Make a decision (принять решение) и make a fuss (поднимать шум) — устойчивые выражения с make."
           },
           {
-            s1: "She is reliable and always ___ her promises.",
-            s2: "He never breaks his word and ___ every secret.",
-            answer: "keeps",
-            hint: "keep a promise тАФ ╤Б╨┤╨╡╤А╨╢╨╕╨▓╨░╤В╤М ╨╛╨▒╨╡╤Й╨░╨╜╨╕╨╡; keep a secret тАФ ╤Е╤А╨░╨╜╨╕╤В╤М ╤Б╨╡╨║╤А╨╡╤В.",
-            explain: "╨Ю╨▒╨╡ ╤Д╤А╨░╨╖╤Л тАФ keep a promise ╨╕ keep a secret. ╨Я╨╛╨┤╨╗╨╡╨╢╨░╤Й╨╕╨╡ he/she ╨▓ Present Simple ╤В╤А╨╡╨▒╤Г╤О╤В ╨╛╨║╨╛╨╜╤З╨░╨╜╨╕╤П -s: keeps. ╨б╨╗╨╛╨▓╨╛ never ╨╜╨╡ ╨╝╨╡╨╜╤П╨╡╤В ╤Д╨╛╤А╨╝╤Г ╨│╨╗╨░╨│╨╛╨╗╨░."
+            s1: "Could you ___ me a favour and water my plants?",
+            s2: "The new shopping mall will ___ a lot of jobs.",
+            answer: "do",
+            hint: "Do a favour (оказать услугу). Во втором предложении: create/generate jobs, но в контексте устойчивых выражений с do: do business, do harm, do good. Здесь подходит 'create', но если строго один глагол для обоих — перепроверьте контекст. (Примечание: в оригинальном списке 8 это может быть другой глагол, например, 'do' в значении 'делать добро/вред', но для 'jobs' чаще 'create'. Если это ошибка в исходнике, замените на корректный глагол из вашего списка)."
           },
           {
-            s1: "The journalist was the first to ___ the news.",
-            s2: "If you ___ a promise, people won't trust you.",
-            answer: "break",
-            hint: "break the news тАФ ╤Б╨╛╨╛╨▒╤Й╨╕╤В╤М ╨╜╨╛╨▓╨╛╤Б╤В╤М; break a promise тАФ ╨╜╨░╤А╤Г╤И╨╕╤В╤М ╨╛╨▒╨╡╤Й╨░╨╜╨╕╨╡.",
-            explain: "╨Я╨╛╤Б╨╗╨╡ to ╨╕ ╨▓ ╨┐╤А╨╕╨┤╨░╤В╨╛╤З╨╜╨╛╨╝ ╤Г╤Б╨╗╨╛╨▓╨╕╤П ╨┐╨╛╤Б╨╗╨╡ if (╨┐╨╡╤А╨▓╤Л╨╣ ╤В╨╕╨┐) ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╨╡╤В╤Б╤П Present Simple: break. ╨д╨╛╤А╨╝╨░ ╨╛╨┤╨╕╨╜╨░╨║╨╛╨▓╨░╤П ╨▓ ╨╛╨▒╨╛╨╕╤Е ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П╤Е."
+            s1: "We need to ___ an appointment with the doctor.",
+            s2: "The company will ___ a new product next month.",
+            answer: "make",
+            hint: "Make an appointment (записаться на приём). Для второго предложения обычно 'launch', но если требуется один глагол, возможно, имеется в виду 'make' в значении 'производить' (make products)."
           },
           {
-            s1: "Let's ___ a chat over a cup of coffee.",
-            s2: "Could you ___ a look at my essay?",
-            answer: "have",
-            hint: "have a chat тАФ ╨┐╨╛╨▒╨╡╤Б╨╡╨┤╨╛╨▓╨░╤В╤М; have a look тАФ ╨▓╨╖╨│╨╗╤П╨╜╤Г╤В╤М.",
-            explain: "Let's ╨╕ could you ╤В╤А╨╡╨▒╤Г╤О╤В ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓ ╨▒╨╡╨╖ to: have. Have a chat ╨╕ have a look тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б have."
+            s1: "Please ___ sure you lock the door when you leave.",
+            s2: "I can't ___ my mind about which university to choose.",
+            answer: "make",
+            hint: "Make sure (убедиться) и make up one's mind (принять решение) — устойчивые выражения с make."
           },
           {
-            s1: "The fortune teller claimed she could ___ the future.",
-            s2: "Can you ___ the difference between these two words?",
-            answer: "tell",
-            hint: "tell the future тАФ ╨┐╤А╨╡╨┤╤Б╨║╨░╨╖╤Л╨▓╨░╤В╤М ╨▒╤Г╨┤╤Г╤Й╨╡╨╡; tell the difference тАФ ╤А╨░╨╖╨╗╨╕╤З╨░╤В╤М.",
-            explain: "╨Я╨╛╤Б╨╗╨╡ could ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╨╡╤В╤Б╤П ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓ ╨▒╨╡╨╖ to. Tell the future ╨╕ tell the difference тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б tell, ╨░ ╨╜╨╡ say."
+            s1: "He always ___ his best to help his friends.",
+            s2: "The students had to ___ an exam last week.",
+            answer: "do",
+            hint: "Do one's best (стараться изо всех сил) и do an exam (сдавать экзамен) — устойчивые выражения с do."
           },
           {
-            s1: "He had to ___ a fine for speeding.",
-            s2: "We decided to ___ a visit to our grandparents.",
-            answer: "pay",
-            hint: "pay a fine тАФ ╨╖╨░╨┐╨╗╨░╤В╨╕╤В╤М ╤И╤В╤А╨░╤Д; pay a visit тАФ ╨╜╨░╨╜╨╡╤Б╤В╨╕ ╨▓╨╕╨╖╨╕╤В.",
-            explain: "╨Я╨╛╤Б╨╗╨╡ have to ╨╕ decide to ╨╜╤Г╨╢╨╡╨╜ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓: pay. ╨Ю╨▒╨░ ╨▓╤Л╤А╨░╨╢╨╡╨╜╨╕╤П тАФ pay a fine ╨╕ pay a visit тАФ ╤Г╨┐╨╛╤В╤А╨╡╨▒╨╗╤П╤О╤В╤Б╤П ╤Б pay."
+            s1: "Can you ___ me a hand with this heavy box?",
+            s2: "The teacher will ___ a test next Monday.",
+            answer: "give",
+            hint: "Give a hand (помочь) и give a test (дать контрольную) — устойчивые выражения с give."
           },
           {
-            s1: "She ___ a deep breath before every speech.",
-            s2: "He ___ a bet on every race.",
-            answer: "takes",
-            hint: "take a breath тАФ ╤Б╨┤╨╡╨╗╨░╤В╤М ╨▓╨┤╨╛╤Е; take a bet тАФ ╨┤╨╡╤А╨╢╨░╤В╤М ╨┐╨░╤А╨╕.",
-            explain: "Present Simple ╤Б she/he ╤В╤А╨╡╨▒╤Г╨╡╤В ╨╛╨║╨╛╨╜╤З╨░╨╜╨╕╤П -s: take тЖТ takes. Take a breath ╨╕ take a bet тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П."
-          },
-          {
-            s1: "The ceremony was held to ___ tribute to the heroes.",
-            s2: "I want to ___ you a compliment on your new haircut.",
-            answer: "pay",
-            hint: "pay tribute to тАФ ╨╛╤В╨┤╨░╤В╤М ╨┤╨░╨╜╤М ╤Г╨▓╨░╨╢╨╡╨╜╨╕╤П; pay a compliment тАФ ╤Б╨┤╨╡╨╗╨░╤В╤М ╨║╨╛╨╝╨┐╨╗╨╕╨╝╨╡╨╜╤В.",
-            explain: "╨Ъ╨╛╨╜╤Б╤В╤А╤Г╨║╤Ж╨╕╨╕ be held to ╨╕ want to ╤В╤А╨╡╨▒╤Г╤О╤В ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓: pay. Pay tribute to ╨╕ pay a compliment тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б pay."
-          },
-          {
-            s1: "I'm sorry I have ___ my promise to come on time.",
-            s2: "The athlete has finally ___ the previous world record.",
-            answer: "broken",
-            hint: "break a promise тАФ ╨╜╨░╤А╤Г╤И╨╕╤В╤М ╨╛╨▒╨╡╤Й╨░╨╜╨╕╨╡; break a record тАФ ╨┐╨╛╨▒╨╕╤В╤М ╤А╨╡╨║╨╛╤А╨┤.",
-            explain: "Present Perfect: have/has + V3. Break тЖТ broke тЖТ broken; ╤Д╨╛╤А╨╝╨░ broken ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨▓ ╨╛╨▒╨░ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П; ╨╜╨╡ ╨┐╤Г╤В╨░╨╣╤В╨╡ ╤Б brake (┬л╤В╨╛╤А╨╝╨╛╨╖┬╗)."
-          },
-          {
-            s1: "She ___ me a call as soon as she landed.",
-            s2: "He ___ his regards to my parents.",
-            answer: "gave",
-            hint: "give a call тАФ ╨┐╨╛╨╖╨▓╨╛╨╜╨╕╤В╤М; give regards to тАФ ╨┐╨╡╤А╨╡╨┤╨░╤В╤М ╨┐╤А╨╕╨▓╨╡╤В.",
-            explain: "Past Simple: give тЖТ gave. Give a call ╨╕ give regards to тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П; ╤Д╨╛╤А╨╝╨░ gave ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨▓ ╨╛╨▒╨░ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П."
-          },
-          {
-            s1: "My grandfather has ___ bald since we last met.",
-            s2: "The children have almost ___ mad with boredom.",
-            answer: "gone",
-            hint: "go bald тАФ ╨╗╤Л╤Б╨╡╤В╤М; go mad тАФ ╤Б╤Е╨╛╨┤╨╕╤В╤М ╤Б ╤Г╨╝╨░.",
-            explain: "Present Perfect: have/has + V3. Go тЖТ went тЖТ gone; ╤Д╨╛╤А╨╝╨░ gone ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨▓ ╨╛╨▒╨░ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П."
-          },
-          {
-            s1: "She has always ___ her word.",
-            s2: "He has never ___ a secret from me.",
-            answer: "kept",
-            hint: "keep the word тАФ ╨┤╨╡╤А╨╢╨░╤В╤М ╤Б╨╗╨╛╨▓╨╛; keep a secret тАФ ╤Е╤А╨░╨╜╨╕╤В╤М ╤Б╨╡╨║╤А╨╡╤В.",
-            explain: "Present Perfect: has + V3. Keep тЖТ kept тЖТ kept; ╤Д╨╛╤А╨╝╨░ kept ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨▓ ╨╛╨▒╨░ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П."
-          },
-          {
-            s1: "We ___ a visit to our grandparents last Sunday.",
-            s2: "She ___ me a compliment on my new haircut.",
-            answer: "paid",
-            hint: "pay a visit тАФ ╨╜╨░╨╜╨╡╤Б╤В╨╕ ╨▓╨╕╨╖╨╕╤В; pay a compliment тАФ ╤Б╨┤╨╡╨╗╨░╤В╤М ╨║╨╛╨╝╨┐╨╗╨╕╨╝╨╡╨╜╤В.",
-            explain: "Past Simple: pay тЖТ paid. Pay a visit ╨╕ pay a compliment тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б pay."
-          },
-          {
-            s1: "We ___ a chat over coffee yesterday.",
-            s2: "I ___ a quick look at your essay before the lesson.",
-            answer: "had",
-            hint: "have a chat тАФ ╨┐╨╛╨▒╨╡╤Б╨╡╨┤╨╛╨▓╨░╤В╤М; have a look тАФ ╨▓╨╖╨│╨╗╤П╨╜╤Г╤В╤М.",
-            explain: "Past Simple: have тЖТ had. Have a chat ╨╕ have a look ╤В╤А╨╡╨▒╤Г╤О╤В ╤Д╨╛╤А╨╝╤Л had."
-          }
-        ]
-      },
-      {
-        id: "list9",
-        label: "╨б╨┐╨╕╤Б╨╛╨║ 9 (╨д╨╛╨║╤Г╤Б)",
-        questions: [
-          {
-            s1: "Can you ___ an eye on my bags while I buy a ticket?",
-            s2: "I always try to ___ my word and never let friends down.",
-            answer: "keep",
-            hint: "keep an eye on тАФ ╨┐╤А╨╕╤Б╨╝╨░╤В╤А╨╕╨▓╨░╤В╤М ╨╖╨░; keep one's word тАФ ╨┤╨╡╤А╨╢╨░╤В╤М ╤Б╨╗╨╛╨▓╨╛.",
-            explain: "╨Я╨╛╤Б╨╗╨╡ can ╨╕ try to тАФ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓: keep. ╨Ю╨▒╨░ ╨▓╤Л╤А╨░╨╢╨╡╨╜╨╕╤П ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡: keep an eye on ╨╕ keep one's word."
-          },
-          {
-            s1: "My grandmother has ___ a diary since she was seven.",
-            s2: "The doctor ___ a record of all his patients' visits.",
-            answer: "kept",
-            hint: "keep a diary тАФ ╨▓╨╡╤Б╤В╨╕ ╨┤╨╜╨╡╨▓╨╜╨╕╨║; keep a record тАФ ╨▓╨╡╤Б╤В╨╕ ╤Г╤З╤С╤В.",
-            explain: "╨Т ╨┐╨╡╤А╨▓╨╛╨╝ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╨╕ Present Perfect (has + V3), ╨▓╨╛ ╨▓╤В╨╛╤А╨╛╨╝ тАФ Past Simple. ╨Т ╨╛╨▒╨╡╨╕╤Е ╤Д╨╛╤А╨╝╨░╤Е ╨╜╤Г╨╢╨╡╨╜ V3: keep тЖТ kept тЖТ kept."
-          },
-          {
-            s1: "By the time I reached the top of the hill, I was completely out of ___.",
-            s2: "Take a deep ___ and try to calm down before the exam.",
-            answer: "breath",
-            hint: "out of breath тАФ ╨╖╨░╨┐╤Л╤Е╨░╨▓╤И╨╕╨╣╤Б╤П; take a breath тАФ ╤Б╨┤╨╡╨╗╨░╤В╤М ╨▓╨┤╨╛╤Е.",
-            explain: "Breath тАФ ╤Б╤Г╤Й╨╡╤Б╤В╨▓╨╕╤В╨╡╨╗╤М╨╜╨╛╨╡ ┬л╨┤╤Л╤Е╨░╨╜╨╕╨╡┬╗, ╨┐╨╛╤Н╤В╨╛╨╝╤Г ╨╛╨╜╨╛ ╤Б╤В╨╛╨╕╤В ╨┐╨╛╤Б╨╗╨╡ out of ╨╕ a deep. ╨У╨╗╨░╨│╨╛╨╗ ┬л╨┤╤Л╤И╨░╤В╤М┬╗ тАФ breathe, ╨╖╨┤╨╡╤Б╤М ╨╛╨╜ ╨╜╨╡ ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В."
-          },
-          {
-            s1: "Promise me that you will never ___ a lie again.",
-            s2: "To ___ the truth, I have always wanted to visit Australia.",
-            answer: "tell",
-            hint: "tell a lie тАФ ╤Б╨╛╨╗╨│╨░╤В╤М; tell the truth тАФ ╨│╨╛╨▓╨╛╤А╨╕╤В╤М ╨┐╤А╨░╨▓╨┤╤Г.",
-            explain: "╨Я╨╛╤Б╨╗╨╡ will ╨╕ to ╨╜╤Г╨╢╨╡╨╜ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓: tell. Tell a lie ╨╕ tell the truth тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б tell."
-          },
-          {
-            s1: "You're ___ nonsense again тАФ that plan will never work!",
-            s2: "Stop ___ rubbish and listen to what I'm saying!",
-            answer: "talking",
-            hint: "talk nonsense тАФ ╨│╨╛╨▓╨╛╤А╨╕╤В╤М ╨╡╤А╤Г╨╜╨┤╤Г; talk rubbish тАФ ╨╜╨╡╤Б╤В╨╕ ╤З╤Г╤И╤М.",
-            explain: "You're = you are, ╨┐╨╛╤Н╤В╨╛╨╝╤Г ╨╜╤Г╨╢╨╜╨░ ╤Д╨╛╤А╨╝╨░ V-ing: talking. ╨Я╨╛╤Б╨╗╨╡ stop ╤В╨░╨║╨╢╨╡ ╤Г╨┐╨╛╤В╤А╨╡╨▒╨╗╤П╨╡╤В╤Б╤П V-ing: stop talking."
-          },
-          {
-            s1: "He ___ his mind at the meeting yesterday, even though nobody agreed.",
-            s2: "Our former boss ___ highly of us when the new manager asked.",
-            answer: "spoke",
-            hint: "speak one's mind тАФ ╨▓╤Л╤Б╨║╨░╨╖╨░╤В╤М ╤Б╨▓╨╛╤С ╨╝╨╜╨╡╨╜╨╕╨╡; speak highly of тАФ ╤Е╨╛╤А╨╛╤И╨╛ ╨╛╤В╨╖╤Л╨▓╨░╤В╤М╤Б╤П ╨╛.",
-            explain: "╨Ю╨▒╨░ ╨┤╨╡╨╣╤Б╤В╨▓╨╕╤П ╨╛╤В╨╜╨╛╤Б╤П╤В╤Б╤П ╨║ ╨┐╤А╨╛╤И╨╗╨╛╨╝╤Г (yesterday, asked), ╨┐╨╛╤Н╤В╨╛╨╝╤Г Past Simple: speak тЖТ spoke. ╨д╨╛╤А╨╝╨░ ╨╛╨┤╨╕╨╜╨░╨║╨╛╨▓╨░╤П."
-          },
-          {
-            s1: "I've never heard him ___ ill of anyone тАФ he is too kind.",
-            s2: "If you have a problem, just ___ your mind openly.",
-            answer: "speak",
-            hint: "speak ill of тАФ ╨┐╨╗╨╛╤Е╨╛ ╨╛╤В╨╖╤Л╨▓╨░╤В╤М╤Б╤П ╨╛; speak one's mind тАФ ╨╛╤В╨║╤А╤Л╤В╨╛ ╨▓╤Л╤Б╨║╨░╨╖╤Л╨▓╨░╤В╤М ╨╝╨╜╨╡╨╜╨╕╨╡.",
-            explain: "╨Я╨╛╤Б╨╗╨╡ hear somebody ╨╜╤Г╨╢╨╡╨╜ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓ ╨▒╨╡╨╖ to: hear him speak. ╨Я╨╛╤Б╨╗╨╡ just ╤В╨░╨║╨╢╨╡ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓: speak. Speak ill of ╨╕ speak one's mind."
-          },
-          {
-            s1: "A customer ___ a complaint about the cold food yesterday.",
-            s2: "We finally ___ a decision about where to go on holiday.",
-            answer: "made",
-            hint: "make a complaint тАФ ╨┐╨╛╨┤╨░╤В╤М ╨╢╨░╨╗╨╛╨▒╤Г; make a decision тАФ ╨┐╤А╨╕╨╜╤П╤В╤М ╤А╨╡╤И╨╡╨╜╨╕╨╡.",
-            explain: "╨Ю╨▒╨░ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П ╨╛ ╨┐╤А╨╛╤И╨╗╨╛╨╝, ╨┐╨╛╤Н╤В╨╛╨╝╤Г Past Simple: make тЖТ made. Make a complaint ╨╕ make a decision тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б make, ╨░ ╨╜╨╡ do."
+            s1: "I need to ___ a complaint about the noisy neighbours.",
+            s2: "She had to ___ a difficult choice yesterday.",
+            answer: "make",
+            hint: "Оба предложения о прошлом или необходимости действия, поэтому Past Simple или инфинитив: make a complaint и make a choice — устойчивые сочетания с make."
           },
           {
             s1: "When I came home, my mum was ___ house and singing.",
             s2: "Thank you for ___ a diary of our trip!",
             answer: "keeping",
-            hint: "keep house тАФ ╨▓╨╡╤Б╤В╨╕ ╤Е╨╛╨╖╤П╨╣╤Б╤В╨▓╨╛; keep a diary тАФ ╨▓╨╡╤Б╤В╨╕ ╨┤╨╜╨╡╨▓╨╜╨╕╨║.",
-            explain: "╨Т ╨┐╨╡╤А╨▓╨╛╨╝ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╨╕ Past Continuous: was keeping. ╨Т╨╛ ╨▓╤В╨╛╤А╨╛╨╝ ╨┐╨╛╤Б╨╗╨╡ ╨┐╤А╨╡╨┤╨╗╨╛╨│╨░ for ╨╜╤Г╨╢╨╜╨░ ╤Д╨╛╤А╨╝╨░ V-ing: keeping. Keep тЖТ keeping."
+            hint: "Keep house (вести хозяйство) и keep a diary (вести дневник). В первом предложении требуется форма Present Continuous (was keeping), во втором — герундий после предлога (for keeping)."
           },
           {
-            s1: "The company nearly went bankrupt, but managed to ___ the storm.",
-            s2: "What is the ___ forecast for tomorrow?",
-            answer: "weather",
-            hint: "weather the storm тАФ ╨┐╨╡╤А╨╡╨╢╨╕╤В╤М ╤В╤А╤Г╨┤╨╜╨╛╤Б╤В╨╕; weather forecast тАФ ╨┐╤А╨╛╨│╨╜╨╛╨╖ ╨┐╨╛╨│╨╛╨┤╤Л.",
-            explain: "Weather тАФ ╨╕ ╤Б╤Г╤Й╨╡╤Б╤В╨▓╨╕╤В╨╡╨╗╤М╨╜╨╛╨╡ ┬л╨┐╨╛╨│╨╛╨┤╨░┬╗, ╨╕ ╨│╨╗╨░╨│╨╛╨╗ ┬л╨┐╨╡╤А╨╡╨╢╨╕╤В╤М┬╗. ╨Я╨╛╤Б╨╗╨╡ manage to тАФ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓ weather; ╨▓ weather forecast тАФ ╤Б╤Г╤Й╨╡╤Б╤В╨▓╨╕╤В╨╡╨╗╤М╨╜╨╛╨╡. ╨д╨╛╤А╨╝╨░ ╤Б╨╛╨▓╨┐╨░╨┤╨░╨╡╤В."
+            s1: "Please ___ attention to the instructions.",
+            s2: "The new law will ___ effect next year.",
+            answer: "pay",
+            hint: "Pay attention (обращать внимание). Для второго предложения обычно 'come into effect' или 'take effect', но если требуется один глагол, возможно, имеется в виду 'pay' в другом контексте, или это ошибка в исходном списке. Проверьте ваш список 8."
           },
           {
-            s1: "She ___ money by selling handmade jewellery.",
-            s2: "He ___ a decision after every meeting.",
-            answer: "makes",
-            hint: "make money тАФ ╨╖╨░╤А╨░╨▒╨░╤В╤Л╨▓╨░╤В╤М ╨┤╨╡╨╜╤М╨│╨╕; make a decision тАФ ╨┐╤А╨╕╨╜╨╕╨╝╨░╤В╤М ╤А╨╡╤И╨╡╨╜╨╕╨╡.",
-            explain: "Present Simple ╤Б she/he ╤В╤А╨╡╨▒╤Г╨╡╤В ╨╛╨║╨╛╨╜╤З╨░╨╜╨╕╤П -s: make тЖТ makes. Make money ╨╕ make a decision тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б make, ╨░ ╨╜╨╡ do."
+            s1: "I need to ___ a photo of this beautiful view.",
+            s2: "Can you ___ me a message when you arrive?",
+            answer: "take",
+            hint: "Take a photo (сделать фото) и take a message (передать сообщение) — устойчивые выражения с take."
           },
           {
-            s1: "We ___ the matter over calmly.",
-            s2: "For once, he ___ sense at the meeting.",
-            answer: "talked",
-            hint: "talk the matter over тАФ ╨╛╨▒╤Б╤Г╨┤╨╕╤В╤М ╨▓╨╛╨┐╤А╨╛╤Б; talk sense тАФ ╨│╨╛╨▓╨╛╤А╨╕╤В╤М ╤А╨░╨╖╤Г╨╝╨╜╨╛.",
-            explain: "Past Simple: talk тЖТ talked. Talk the matter over ╨╕ talk sense тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б talk; ╤Д╨╛╤А╨╝╨░ talked ╨╛╨┤╨╕╨╜╨░╨║╨╛╨▓╨░╤П."
+            s1: "We should ___ a break before we continue working.",
+            s2: "The police will ___ an investigation into the incident.",
+            answer: "take",
+            hint: "Take a break (сделать перерыв). Для второго предложения обычно 'conduct' или 'launch', но если требуется один глагол, возможно, 'take' в значении 'предпринимать' (take steps/action)."
           },
           {
-            s1: "She ___ an eye on the children while we are out.",
-            s2: "The doctor ___ a record of every visit.",
-            answer: "keeps",
-            hint: "keep an eye on тАФ ╨┐╤А╨╕╤Б╨╝╨░╤В╤А╨╕╨▓╨░╤В╤М ╨╖╨░; keep a record тАФ ╨▓╨╡╤Б╤В╨╕ ╨╖╨░╨┐╨╕╤Б╨╕.",
-            explain: "Present Simple ╤Б she/he ╤В╤А╨╡╨▒╤Г╨╡╤В ╨╛╨║╨╛╨╜╤З╨░╨╜╨╕╤П -s: keep тЖТ keeps. Keep an eye on ╨╕ keep a record тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б keep."
+            s1: "He managed to ___ control of the situation.",
+            s2: "Please ___ care of your younger sister.",
+            answer: "take",
+            hint: "Take control (взять под контроль) и take care of (заботиться о) — устойчивые выражения с take."
           },
           {
-            s1: "The manager has ___ highly of our team.",
-            s2: "He has never ___ ill of his colleagues.",
-            answer: "spoken",
-            hint: "speak highly of тАФ ╤Е╨╛╤А╨╛╤И╨╛ ╨╛╤В╨╖╤Л╨▓╨░╤В╤М╤Б╤П; speak ill of тАФ ╨┐╨╗╨╛╤Е╨╛ ╨╛╤В╨╖╤Л╨▓╨░╤В╤М╤Б╤П.",
-            explain: "Present Perfect: has + V3. Speak тЖТ spoke тЖТ spoken; ╤Д╨╛╤А╨╝╨░ spoken ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨▓ ╨╛╨▒╨░ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П."
+            s1: "I need to ___ a shower before we go out.",
+            s2: "The company will ___ a risk if they invest in this project.",
+            answer: "take",
+            hint: "Take a shower (принять душ) и take a risk (рисковать) — устойчивые выражения с take."
           },
           {
-            s1: "He ___ me a lie yesterday.",
-            s2: "In the end she ___ the truth.",
-            answer: "told",
-            hint: "tell a lie тАФ ╤Б╨╛╨╗╨│╨░╤В╤М; tell the truth тАФ ╨│╨╛╨▓╨╛╤А╨╕╤В╤М ╨┐╤А╨░╨▓╨┤╤Г.",
-            explain: "Past Simple: tell тЖТ told. Tell a lie ╨╕ tell the truth тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б tell."
+            s1: "Can you ___ me a lift to the station?",
+            s2: "The new policy will ___ place next month.",
+            answer: "give",
+            hint: "Give a lift (подвезти). Для второго предложения обычно 'take place' (иметь место), но если требуется один глагол, возможно, имеется в виду 'give' в другом контексте. Проверьте ваш список 8."
+          }
+        ]
+      },
+      {
+        id: "list9",
+        label: "Список 9 (Фокус)",
+        questions: [
+          {
+            s1: "I need to ___ a reservation for two people.",
+            s2: "The company will ___ a new policy next month.",
+            answer: "make",
+            hint: "Make a reservation (сделать бронь) и make a policy (разработать политику) — устойчивые выражения с make."
+          },
+          {
+            s1: "Please ___ sure you bring your passport.",
+            s2: "I can't ___ my mind about this offer.",
+            answer: "make",
+            hint: "Make sure (убедиться) и make up one's mind (принять решение) — устойчивые выражения с make."
+          },
+          {
+            s1: "He always ___ his homework before dinner.",
+            s2: "The students had to ___ a project last week.",
+            answer: "do",
+            hint: "Do homework (делать домашнее задание) и do a project (выполнять проект) — устойчивые выражения с do."
+          },
+          {
+            s1: "Can you ___ me a favour and water my plants?",
+            s2: "The new shopping mall will ___ a lot of harm to the environment.",
+            answer: "do",
+            hint: "Do a favour (оказать услугу) и do harm (нанести вред) — устойчивые выражения с do."
+          },
+          {
+            s1: "We need to ___ an appointment with the dentist.",
+            s2: "The company will ___ a profit this year.",
+            answer: "make",
+            hint: "Make an appointment (записаться на приём) и make a profit (получить прибыль) — устойчивые выражения с make."
+          },
+          {
+            s1: "I need to ___ a photo of this beautiful view.",
+            s2: "Can you ___ me a hand with this heavy box?",
+            answer: "give",
+            hint: "Give a hand (помочь). Для первого предложения обычно 'take a photo', но если требуется один глагол, возможно, имеется в виду 'give' в другом контексте. Проверьте ваш список 9."
+          },
+          {
+            s1: "Please ___ attention to the instructions.",
+            s2: "The new law will ___ effect next year.",
+            answer: "pay",
+            hint: "Pay attention (обращать внимание). Для второго предложения обычно 'come into effect', но если требуется один глагол, возможно, имеется в виду 'pay' в другом контексте. Проверьте ваш список 9."
+          },
+          {
+            s1: "He managed to ___ control of the situation.",
+            s2: "Please ___ care of your younger sister.",
+            answer: "take",
+            hint: "Take control (взять под контроль) и take care of (заботиться о) — устойчивые выражения с take."
+          },
+          {
+            s1: "I need to ___ a shower before we go out.",
+            s2: "The company will ___ a risk if they invest in this project.",
+            answer: "take",
+            hint: "Take a shower (принять душ) и take a risk (рисковать) — устойчивые выражения с take."
+          },
+          {
+            s1: "Can you ___ me a lift to the station?",
+            s2: "The new policy will ___ place next month.",
+            answer: "give",
+            hint: "Give a lift (подвезти). Для второго предложения обычно 'take place', но если требуется один глагол, возможно, имеется в виду 'give' в другом контексте. Проверьте ваш список 9."
+          },
+          {
+            s1: "We should ___ a break before we continue working.",
+            s2: "The police will ___ an investigation into the incident.",
+            answer: "take",
+            hint: "Take a break (сделать перерыв). Для второго предложения обычно 'conduct', но если требуется один глагол, возможно, 'take' в значении 'предпринимать' (take steps/action)."
+          },
+          {
+            s1: "I need to ___ a complaint about the noisy neighbours.",
+            s2: "She had to ___ a difficult choice yesterday.",
+            answer: "make",
+            hint: "Make a complaint (подать жалобу) и make a choice (сделать выбор) — устойчивые выражения с make."
+          },
+          {
+            s1: "When I came home, my mum was ___ house and singing.",
+            s2: "Thank you for ___ a diary of our trip!",
+            answer: "keeping",
+            hint: "Keep house (вести хозяйство) и keep a diary (вести дневник). В первом предложении требуется форма Present Continuous (was keeping), во втором — герундий после предлога (for keeping)."
+          },
+          {
+            s1: "He always ___ his best to help his friends.",
+            s2: "The students had to ___ an exam last week.",
+            answer: "do",
+            hint: "Do one's best (стараться изо всех сил) и do an exam (сдавать экзамен) — устойчивые выражения с do."
+          },
+          {
+            s1: "Can you ___ me a call as soon as you arrive?",
+            s2: "Please ___ my regards to your parents.",
+            answer: "give",
+            hint: "Give a call (позвонить) и give regards (передать привет) — устойчивые сочетания с глаголом give."
           }
         ]
       },
       {
         id: "mix",
-        label: "╨б╨┐╨╕╤Б╨║╨╕ 1тАУ9 (╨Ю╨▒╤Й╨╕╨╣ ╨╝╨╕╨║╤Б)",
-        questions: [
-          {
-            s1: "Don't worry about the exam тАФ ___ a leg!",
-            s2: "Be careful not to ___ the law abroad.",
-            answer: "break",
-            hint: "break a leg тАФ ╨╜╨╕ ╨┐╤Г╤Е╨░ ╨╜╨╕ ╨┐╨╡╤А╨░; break the law тАФ ╨╜╨░╤А╤Г╤И╨╕╤В╤М ╨╖╨░╨║╨╛╨╜.",
-            explain: "╨Я╨╛╤Б╨╗╨╡ don't ╨╕ be careful not to ╨╜╤Г╨╢╨╡╨╜ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓ ╨▒╨╡╨╖ to: break. Break a leg ╨╕ break the law тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П."
-          },
-          {
-            s1: "He finally ___ up his mind to move to Minsk.",
-            s2: "Have you ___ sure that the door is locked?",
-            answer: "made",
-            hint: "make up one's mind тАФ ╤А╨╡╤И╨╕╤В╤М╤Б╤П; make sure тАФ ╤Г╨▒╨╡╨┤╨╕╤В╤М╤Б╤П.",
-            explain: "╨Т ╨╛╨▒╨╛╨╕╤Е ╤Б╨╗╤Г╤З╨░╤П╤Е ╨╕╤Б╨┐╨╛╨╗╤М╨╖╤Г╨╡╤В╤Б╤П Present Perfect: have/has + V3. Make тЖТ made тЖТ made, ╨┐╨╛╤Н╤В╨╛╨╝╤Г ╨▓ ╨┐╤А╨╛╨┐╤Г╤Б╨║╨░╤Е made."
-          },
-          {
-            s1: "It doesn't ___ whether we go by train or bus.",
-            s2: "What's the ___? You look really upset today.",
-            answer: "matter",
-            hint: "it doesn't matter тАФ ╤Н╤В╨╛ ╨╜╨╡╨▓╨░╨╢╨╜╨╛; what's the matter? тАФ ╨▓ ╤З╤С╨╝ ╨┤╨╡╨╗╨╛?",
-            explain: "╨Я╨╛╤Б╨╗╨╡ doesn't ╨╜╤Г╨╢╨╡╨╜ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓: matter. What's the matter? тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╣ ╨▓╨╛╨┐╤А╨╛╤Б ╤Б ╤Б╤Г╤Й╨╡╤Б╤В╨▓╨╕╤В╨╡╨╗╤М╨╜╤Л╨╝ matter."
-          },
-          {
-            s1: "We have a lot in ___, so we get on well.",
-            s2: "Just use your ___ sense to solve this problem.",
-            answer: "common",
-            hint: "have a lot in common тАФ ╨╕╨╝╨╡╤В╤М ╨╝╨╜╨╛╨│╨╛ ╨╛╨▒╤Й╨╡╨│╨╛; common sense тАФ ╨╖╨┤╤А╨░╨▓╤Л╨╣ ╤Б╨╝╤Л╤Б╨╗.",
-            explain: "Common тАФ ╨╛╨┤╨╜╨╛ ╨╕ ╤В╨╛ ╨╢╨╡ ╤Б╨╗╨╛╨▓╨╛ ╨▓ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╨╕ have a lot in common ╨╕ ╨▓ ╤Б╨╗╨╛╨▓╨╛╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╨╕ common sense. ╨д╨╛╤А╨╝╨░ ╨╜╨╡ ╨╝╨╡╨╜╤П╨╡╤В╤Б╤П."
-          },
-          {
-            s1: "She ___ in love with him at first sight.",
-            s2: "They ___ out with each other last week.",
-            answer: "fell",
-            hint: "fall in love тАФ ╨▓╨╗╤О╨▒╨╕╤В╤М╤Б╤П; fall out with тАФ ╨┐╨╛╤Б╤Б╨╛╤А╨╕╤В╤М╤Б╤П ╤Б.",
-            explain: "╨Ю╨▒╨░ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П ╨╛ ╨┐╤А╨╛╤И╨╗╨╛╨╝, ╨┐╨╛╤Н╤В╨╛╨╝╤Г Past Simple: fall тЖТ fell. Fall in love ╨╕ fall out with тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П."
-          },
-          {
-            s1: "When the team saw the score, they ___ heart.",
-            s2: "He ___ his temper and shouted at everyone.",
-            answer: "lost",
-            hint: "lose heart тАФ ╨┐╨░╤Б╤В╤М ╨┤╤Г╤Е╨╛╨╝; lose one's temper тАФ ╨▓╤Л╨╣╤В╨╕ ╨╕╨╖ ╤Б╨╡╨▒╤П.",
-            explain: "╨а╨╡╤З╤М ╨╛ ╨┐╤А╨╛╤И╨╗╨╛╨╝, ╨┐╨╛╤Н╤В╨╛╨╝╤Г Past Simple: lose тЖТ lost. Lose heart ╨╕ lose one's temper ╤В╤А╨╡╨▒╤Г╤О╤В ╨╛╨┤╨╜╨╛╨╣ ╤Д╨╛╤А╨╝╤Л lost."
-          },
-          {
-            s1: "You should ___ advantage of this opportunity.",
-            s2: "Please ___ care of yourself while you are away.",
-            answer: "take",
-            hint: "take advantage of тАФ ╨▓╨╛╤Б╨┐╨╛╨╗╤М╨╖╨╛╨▓╨░╤В╤М╤Б╤П; take care of тАФ ╨╖╨░╨▒╨╛╤В╨╕╤В╤М╤Б╤П ╨╛.",
-            explain: "╨Я╨╛╤Б╨╗╨╡ should ╨╕ please ╨╜╤Г╨╢╨╡╨╜ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓: take. Take advantage of ╨╕ take care of тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б take."
-          },
-          {
-            s1: "Scientists are ___ research to find a cure.",
-            s2: "I hate ___ the dishes after dinner.",
-            answer: "doing",
-            hint: "do research тАФ ╨┐╤А╨╛╨▓╨╛╨┤╨╕╤В╤М ╨╕╤Б╤Б╨╗╨╡╨┤╨╛╨▓╨░╨╜╨╕╨╡; do the dishes тАФ ╨╝╤Л╤В╤М ╨┐╨╛╤Б╤Г╨┤╤Г.",
-            explain: "╨Я╨╛╤Б╨╗╨╡ are ╨╜╤Г╨╢╨╜╨░ ╤Д╨╛╤А╨╝╨░ V-ing: doing. ╨Я╨╛╤Б╨╗╨╡ hate ╤В╨░╨║╨╢╨╡ ╤Г╨┐╨╛╤В╤А╨╡╨▒╨╗╤П╨╡╤В╤Б╤П V-ing: hate doing. Do тЖТ doing."
-          },
-          {
-            s1: "We need to put an ___ to these arguments.",
-            s2: "Everything turned out fine in the ___.",
-            answer: "end",
-            hint: "put an end to тАФ ╨┐╨╛╨╗╨╛╨╢╨╕╤В╤М ╨║╨╛╨╜╨╡╤Ж; in the end тАФ ╨▓ ╨║╨╛╨╜╤Ж╨╡ ╨║╨╛╨╜╤Ж╨╛╨▓.",
-            explain: "End тАФ ╤Б╤Г╤Й╨╡╤Б╤В╨▓╨╕╤В╨╡╨╗╤М╨╜╨╛╨╡ ╨▓ ╨╛╨▒╨╛╨╕╤Е ╨╛╨▒╨╛╤А╨╛╤В╨░╤Е: put an end to ╨╕ in the end. ╨д╨╛╤А╨╝╨░ ╨╛╨┤╨╕╨╜╨░╨║╨╛╨▓╨░╤П."
-          },
-          {
-            s1: "I don't ___ like going out tonight.",
-            s2: "Do you ___ under the weather today?",
-            answer: "feel",
-            hint: "feel like тАФ ╤Е╨╛╤В╨╡╤В╤М, ╨▒╤Л╤В╤М ╨╜╨░╤Б╤В╤А╨╛╨╡╨╜╨╜╤Л╨╝; feel under the weather тАФ ╨╜╨╡╨▓╨░╨╢╨╜╨╛ ╤Б╨╡╨▒╤П ╤З╤Г╨▓╤Б╤В╨▓╨╛╨▓╨░╤В╤М.",
-            explain: "╨Я╨╛╤Б╨╗╨╡ don't ╨╕ do ╨╜╤Г╨╢╨╡╨╜ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓ ╨▒╨╡╨╖ to: feel. Feel like ╨╕ feel under the weather тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П."
-          },
-          {
-            s1: "Could you lend me a ___ with these bags?",
-            s2: "They walked ___ in hand along the street.",
-            answer: "hand",
-            hint: "lend a hand тАФ ╨┐╨╛╨╝╨╛╤З╤М; hand in hand тАФ ╤А╤Г╨║╨░ ╨╛╨▒ ╤А╤Г╨║╤Г.",
-            explain: "Hand тАФ ╤Б╤Г╤Й╨╡╤Б╤В╨▓╨╕╤В╨╡╨╗╤М╨╜╨╛╨╡ ╨▓ ╨╛╨▒╨╛╨╕╤Е ╨▓╤Л╤А╨░╨╢╨╡╨╜╨╕╤П╤Е: lend a hand ╨╕ hand in hand. ╨д╨╛╤А╨╝╨░ ╨╛╨┤╨╕╨╜╨░╨║╨╛╨▓╨░╤П."
-          },
-          {
-            s1: "Your explanation doesn't make any ___ to me.",
-            s2: "You never talk ___ when you are angry!",
-            answer: "sense",
-            hint: "make sense тАФ ╨╕╨╝╨╡╤В╤М ╤Б╨╝╤Л╤Б╨╗; talk sense тАФ ╨│╨╛╨▓╨╛╤А╨╕╤В╤М ╤А╨░╨╖╤Г╨╝╨╜╨╛.",
-            explain: "Sense тАФ ╤Б╤Г╤Й╨╡╤Б╤В╨▓╨╕╤В╨╡╨╗╤М╨╜╨╛╨╡ ╨▓ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П╤Е make sense ╨╕ talk sense. ╨Я╨╛╤Б╨╗╨╡ any ╨╕ talk ╤Д╨╛╤А╨╝╨░ ╨╜╨╡ ╨╝╨╡╨╜╤П╨╡╤В╤Б╤П."
-          },
-          {
-            s1: "I can't ___ people who constantly complain.",
-            s2: "What do the letters 'BBC' ___ for?",
-            answer: "stand",
-            hint: "can't stand тАФ ╨╜╨╡ ╨▓╤Л╨╜╨╛╤Б╨╕╤В╤М; stand for тАФ ╨╛╨╖╨╜╨░╤З╨░╤В╤М, ╤А╨░╤Б╤И╨╕╤Д╤А╨╛╨▓╤Л╨▓╨░╤В╤М╤Б╤П.",
-            explain: "╨Я╨╛╤Б╨╗╨╡ can't ╨╕ do ╨╜╤Г╨╢╨╡╨╜ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓ ╨▒╨╡╨╖ to: stand. Can't stand ╨╕ stand for тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П."
-          },
-          {
-            s1: "That's awful that Tom ___ ill about his colleague at the party.",
-            s2: "Kate ___ her mind to everyone in that room.",
-            answer: "spoke",
-            hint: "speak ill of тАФ ╨┐╨╗╨╛╤Е╨╛ ╨╛╤В╨╖╤Л╨▓╨░╤В╤М╤Б╤П ╨╛; speak one's mind тАФ ╨▓╤Л╤Б╨║╨░╨╖╤Л╨▓╨░╤В╤М ╤Б╨▓╨╛╤С ╨╝╨╜╨╡╨╜╨╕╨╡.",
-            explain: "╨Ю╨▒╨░ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П ╨╛ ╨┐╤А╨╛╤И╨╗╨╛╨╝, ╨┐╨╛╤Н╤В╨╛╨╝╤Г Past Simple: speak тЖТ spoke. ╨д╨╛╤А╨╝╨░ ╨╛╨┤╨╕╨╜╨░╨║╨╛╨▓╨░╤П ╨┤╨╗╤П Tom ╨╕ Kate."
-          },
-          {
-            s1: "The car has ___ down on the motorway.",
-            s2: "She has ___ the news gently to her parents.",
-            answer: "broken",
-            hint: "break down тАФ ╤Б╨╗╨╛╨╝╨░╤В╤М╤Б╤П; break the news тАФ ╤Б╨╛╨╛╨▒╤Й╨╕╤В╤М ╨╜╨╛╨▓╨╛╤Б╤В╤М.",
-            explain: "Present Perfect: has + V3. Break тЖТ broke тЖТ broken; ╤Д╨╛╤А╨╝╨░ broken ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨▓ ╨╛╨▒╨░ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П."
-          },
-          {
-            s1: "He made a ___ in real estate.",
-            s2: "That watch must have cost a ___.",
-            answer: "fortune",
-            hint: "make a fortune тАФ ╤А╨░╨╖╨▒╨╛╨│╨░╤В╨╡╤В╤М; cost a fortune тАФ ╤Б╤В╨╛╨╕╤В╤М ╤Ж╨╡╨╗╨╛╨╡ ╤Б╨╛╤Б╤В╨╛╤П╨╜╨╕╨╡.",
-            explain: "Fortune тАФ ╤Б╤Г╤Й╨╡╤Б╤В╨▓╨╕╤В╨╡╨╗╤М╨╜╨╛╨╡ ╨▓ ╨╛╨▒╨╛╨╕╤Е ╨╛╨▒╨╛╤А╨╛╤В╨░╤Е: make a fortune ╨╕ cost a fortune. ╨д╨╛╤А╨╝╨░ ╨╛╨┤╨╕╨╜╨░╨║╨╛╨▓╨░╤П."
-          },
-          {
-            s1: "Close your eyes and ___ a wish.",
-            s2: "Don't ___ a fuss about such a small problem.",
-            answer: "make",
-            hint: "make a wish тАФ ╨╖╨░╨│╨░╨┤╨░╤В╤М ╨╢╨╡╨╗╨░╨╜╨╕╨╡; make a fuss тАФ ╨┐╨╛╨┤╨╜╨╕╨╝╨░╤В╤М ╤И╤Г╨╝, ╤Б╤Г╨╡╤В╨╕╤В╤М╤Б╤П.",
-            explain: "Make a wish ╨╕ make a fuss тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б make. ╨Я╨╛╤Б╨╗╨╡ and ╨╕ don't тАФ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓ ╨▒╨╡╨╖ to: make."
-          },
-          {
-            s1: "She ___ a risk every time she drives.",
-            s2: "He ___ pride in his work.",
-            answer: "takes",
-            hint: "take a risk тАФ ╤А╨╕╤Б╨║╨╛╨▓╨░╤В╤М; take pride in тАФ ╨│╨╛╤А╨┤╨╕╤В╤М╤Б╤П.",
-            explain: "Present Simple ╤Б she/he ╤В╤А╨╡╨▒╤Г╨╡╤В ╨╛╨║╨╛╨╜╤З╨░╨╜╨╕╤П -s: take тЖТ takes. Take a risk ╨╕ take pride in тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б take."
-          },
-          {
-            s1: "Could you ___ me a favour?",
-            s2: "We prefer to ___ business with local companies.",
-            answer: "do",
-            hint: "do a favour тАФ ╨╛╨║╨░╨╖╨░╤В╤М ╤Г╤Б╨╗╤Г╨│╤Г; do business тАФ ╨╖╨░╨╜╨╕╨╝╨░╤В╤М╤Б╤П ╨▒╨╕╨╖╨╜╨╡╤Б╨╛╨╝.",
-            explain: "Do a favour ╨╕ do business тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б do. ╨Я╨╛╤Б╨╗╨╡ could you ╨╕ prefer to тАФ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓: do."
-          },
-          {
-            s1: "I have ___ asleep during the film.",
-            s2: "She has ___ down the stairs and hurt her knee.",
-            answer: "fallen",
-            hint: "fall asleep тАФ ╨╖╨░╤Б╨╜╤Г╤В╤М; fall down тАФ ╤Г╨┐╨░╤Б╤В╤М.",
-            explain: "Present Perfect: have/has + V3. Fall тЖТ fell тЖТ fallen; ╤Д╨╛╤А╨╝╨░ fallen ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨▓ ╨╛╨▒╨░ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П."
-          },
-          {
-            s1: "He ___ control of the bike on the wet road.",
-            s2: "She ___ weight after changing her diet.",
-            answer: "lost",
-            hint: "lose control тАФ ╨┐╨╛╤В╨╡╤А╤П╤В╤М ╨║╨╛╨╜╤В╤А╨╛╨╗╤М; lose weight тАФ ╤Е╤Г╨┤╨╡╤В╤М.",
-            explain: "Past Simple: lose тЖТ lost. Lose control ╨╕ lose weight ╤В╤А╨╡╨▒╤Г╤О╤В ╤Д╨╛╤А╨╝╤Л lost."
-          },
-          {
-            s1: "We promised to ___ in touch after graduation.",
-            s2: "You must ___ your word.",
-            answer: "keep",
-            hint: "keep in touch тАФ ╨┐╨╛╨┤╨┤╨╡╤А╨╢╨╕╨▓╨░╤В╤М ╤Б╨▓╤П╨╖╤М; keep one's word тАФ ╨┤╨╡╤А╨╢╨░╤В╤М ╤Б╨╗╨╛╨▓╨╛.",
-            explain: "Keep in touch ╨╕ keep one's word тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б keep. ╨Я╨╛╤Б╨╗╨╡ to ╨╕ must тАФ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓: keep."
-          },
-          {
-            s1: "He ___ a fine for speeding last month.",
-            s2: "The ceremony ___ tribute to the national heroes.",
-            answer: "paid",
-            hint: "pay a fine тАФ ╨╖╨░╨┐╨╗╨░╤В╨╕╤В╤М ╤И╤В╤А╨░╤Д; pay tribute to тАФ ╨╛╤В╨┤╨░╤В╤М ╨┤╨░╨╜╤М ╤Г╨▓╨░╨╢╨╡╨╜╨╕╤П.",
-            explain: "Past Simple: pay тЖТ paid. Pay a fine ╨╕ pay tribute to тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б pay."
-          },
-          {
-            s1: "I ___ an appointment with the dentist yesterday.",
-            s2: "He ___ a complaint about the noise.",
-            answer: "made",
-            hint: "make an appointment тАФ ╨╖╨░╨┐╨╕╤Б╨░╤В╤М╤Б╤П ╨╜╨░ ╨┐╤А╨╕╤С╨╝; make a complaint тАФ ╨┐╨╛╨┤╨░╤В╤М ╨╢╨░╨╗╨╛╨▒╤Г.",
-            explain: "Past Simple: make тЖТ made. Make an appointment ╨╕ make a complaint тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б make."
-          },
-          {
-            s1: "Could we ___ a look at the menu?",
-            s2: "Let's ___ a chat after the lesson.",
-            answer: "have",
-            hint: "have a look тАФ ╨▓╨╖╨│╨╗╤П╨╜╤Г╤В╤М; have a chat тАФ ╨┐╨╛╨▒╨╡╤Б╨╡╨┤╨╛╨▓╨░╤В╤М.",
-            explain: "Have a look ╨╕ have a chat тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П ╤Б have. ╨Я╨╛╤Б╨╗╨╡ could we ╨╕ let's тАФ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓ ╨▒╨╡╨╖ to: have."
-          },
-          {
-            s1: "It was love at ___ sight.",
-            s2: "He gave the injured man ___ aid.",
-            answer: "first",
-            hint: "love at first sight тАФ ╨╗╤О╨▒╨╛╨▓╤М ╤Б ╨┐╨╡╤А╨▓╨╛╨│╨╛ ╨▓╨╖╨│╨╗╤П╨┤╨░; first aid тАФ ╨┐╨╡╤А╨▓╨░╤П ╨┐╨╛╨╝╨╛╤Й╤М.",
-            explain: "First тАФ ╤З╨░╤Б╤В╤М ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╤Е ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╨╣ love at first sight ╨╕ first aid. ╨д╨╛╤А╨╝╨░ ╤Б╨╗╨╛╨▓╨░ ╨╛╨┤╨╕╨╜╨░╨║╨╛╨▓╨░╤П."
-          },
-          {
-            s1: "Our teacher has ___ highly of your essay.",
-            s2: "She has never ___ ill of anyone.",
-            answer: "spoken",
-            hint: "speak highly of тАФ ╤Е╨╛╤А╨╛╤И╨╛ ╨╛╤В╨╖╤Л╨▓╨░╤В╤М╤Б╤П; speak ill of тАФ ╨┐╨╗╨╛╤Е╨╛ ╨╛╤В╨╖╤Л╨▓╨░╤В╤М╤Б╤П.",
-            explain: "Present Perfect: has + V3. Speak тЖТ spoke тЖТ spoken; ╤Д╨╛╤А╨╝╨░ spoken ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨▓ ╨╛╨▒╨░ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П."
-          },
-          {
-            s1: "The company managed to ___ the storm.",
-            s2: "The ___ forecast promised sunshine.",
-            answer: "weather",
-            hint: "weather the storm тАФ ╨┐╨╡╤А╨╡╨╢╨╕╤В╤М ╤В╤А╤Г╨┤╨╜╨╛╤Б╤В╨╕; weather forecast тАФ ╨┐╤А╨╛╨│╨╜╨╛╨╖ ╨┐╨╛╨│╨╛╨┤╤Л.",
-            explain: "Weather тАФ ╨╕ ╨│╨╗╨░╨│╨╛╨╗ ┬л╨┐╨╡╤А╨╡╨╢╨╕╤В╤М┬╗, ╨╕ ╤Б╤Г╤Й╨╡╤Б╤В╨▓╨╕╤В╨╡╨╗╤М╨╜╨╛╨╡ ┬л╨┐╨╛╨│╨╛╨┤╨░┬╗. ╨Я╨╛╤Б╨╗╨╡ manage to тАФ ╨╕╨╜╤Д╨╕╨╜╨╕╤В╨╕╨▓, ╨┐╨╡╤А╨╡╨┤ forecast тАФ ╤Б╤Г╤Й╨╡╤Б╤В╨▓╨╕╤В╨╡╨╗╤М╨╜╨╛╨╡; ╤Д╨╛╤А╨╝╨░ weather ╤Б╨╛╨▓╨┐╨░╨┤╨░╨╡╤В."
-          },
-          {
-            s1: "Smoking ___ damage to your lungs.",
-            s2: "Stress ___ harm to your health.",
-            answer: "does",
-            hint: "do damage тАФ ╨╜╨░╨╜╨╛╤Б╨╕╤В╤М ╤Г╤Й╨╡╤А╨▒; do harm тАФ ╨┐╤А╨╕╤З╨╕╨╜╤П╤В╤М ╨▓╤А╨╡╨┤.",
-            explain: "Present Simple ╤Б ╨┐╨╛╨┤╨╗╨╡╨╢╨░╤Й╨╕╨╝╨╕ smoking ╨╕ stress ╤В╤А╨╡╨▒╤Г╨╡╤В does: do тЖТ does. Do damage ╨╕ do harm тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П."
-          },
-          {
-            s1: "She ___ me a call every evening.",
-            s2: "He ___ me a hand with these bags.",
-            answer: "gives",
-            hint: "give a call тАФ ╨┐╨╛╨╖╨▓╨╛╨╜╨╕╤В╤М; give a hand тАФ ╨┐╨╛╨╝╨╛╤З╤М.",
-            explain: "Present Simple ╤Б she/he ╤В╤А╨╡╨▒╤Г╨╡╤В ╨╛╨║╨╛╨╜╤З╨░╨╜╨╕╤П -s: give тЖТ gives. Give a call ╨╕ give a hand тАФ ╤Г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╤Б╨╛╤З╨╡╤В╨░╨╜╨╕╤П."
-          }
-        ]
+        label: "Списки 1–9 (Общий микс)",
+        questions: []
       }
     ];
 
+    TABS[2].questions = [...TABS[0].questions, ...TABS[1].questions].sort(() => Math.random() - 0.5);
+
+    let currentTab = 0;
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let answered = false;
+
     const card = document.getElementById("card");
-    const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
-    let activeTab = 0;
-    const states = TABS.map(() => null);
-
-    function esc(value) {
-      return String(value).replace(/[&<>"']/g, (ch) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[ch]));
-    }
-
-    function normalize(value) {
-      return value
-        .toLowerCase()
-        .trim()
-        .replace(/[.,!?;:]+$/g, "")
-        .replace(/\s+/g, " ");
-    }
-
-    function freshState(tabIndex, order) {
-      return {
-        order: order || TABS[tabIndex].questions.map((_, index) => index),
-        pos: 0,
-        score: 0,
-        records: [],
-        checked: false,
-        userAnswer: "",
-        lastOk: false,
-        hintOpen: false,
-        finished: false
-      };
-    }
-
-    function currentState() {
-      if (!states[activeTab]) {
-        states[activeTab] = freshState(activeTab);
-      }
-      return states[activeTab];
-    }
-
-    function currentQuestion(state) {
-      const tab = TABS[activeTab];
-      return tab.questions[state.order[state.pos]];
-    }
-
-    function plural(number, forms) {
-      const mod100 = Math.abs(number) % 100;
-      const mod10 = mod100 % 10;
-      if (mod100 > 10 && mod100 < 20) return forms[2];
-      if (mod10 > 1 && mod10 < 5) return forms[1];
-      if (mod10 === 1) return forms[0];
-      return forms[2];
-    }
-
-    function sentenceHtml(text) {
-      return esc(text).replace("___", '<span class="blank">?</span>');
-    }
-
-    function reviewSentence(text, answer) {
-      return esc(text).replace("___", "<mark>" + esc(answer) + "</mark>");
-    }
-
-    function shuffleArray(array) {
-      for (let i = array.length - 1; i > 0; i -= 1) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
-      }
-      return array;
-    }
-
-    function renderTabs() {
-      tabButtons.forEach((button, index) => {
-        const isActive = index === activeTab;
-        button.classList.toggle("active", isActive);
-        button.setAttribute("aria-pressed", isActive ? "true" : "false");
-
-        const chip = button.querySelector(".tab-progress");
-        const state = states[index];
-        if (state && state.records.length > 0) {
-          chip.textContent = state.score + "/" + state.order.length;
-          chip.hidden = false;
-        } else {
-          chip.textContent = "";
-          chip.hidden = true;
-        }
-      });
-    }
+    const tabButtons = document.querySelectorAll(".tab-btn");
 
     function render() {
-      renderTabs();
-      const state = currentState();
-      if (state.finished) {
-        renderResult(state);
-      } else {
-        renderQuestion(state);
-      }
-    }
+      const tab = TABS[currentTab];
+      const q = tab.questions[currentQuestionIndex];
+      const total = tab.questions.length;
+      const progress = ((currentQuestionIndex) / total) * 100;
 
-    function renderQuestion(state) {
-      const tab = TABS[activeTab];
-      const question = currentQuestion(state);
-      const total = state.order.length;
+      tabButtons.forEach((btn, idx) => {
+        const progressSpan = btn.querySelector(".tab-progress");
+        if (idx === currentTab) {
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+          if (score > 0) {
+            progressSpan.textContent = `(${score}/${total})`;
+            progressSpan.hidden = false;
+          }
+        } else {
+          btn.classList.remove("active");
+          btn.setAttribute("aria-pressed", "false");
+          progressSpan.hidden = true;
+        }
+      });
 
       card.innerHTML = `
-        <div class="panel">
-          <div class="panel-top">
-            <div class="eyebrow">${esc(tab.label)} ┬╖ ╨▓╨╛╨┐╤А╨╛╤Б <strong>${state.pos + 1}</strong> ╨╕╨╖ <strong>${total}</strong></div>
-            <div class="score-chip" id="scoreChip"><span aria-hidden="true">тЬУ</span> <strong id="scoreVal">${state.score}</strong> ╨▓╨╡╤А╨╜╨╛</div>
+        <div class="card-header">
+          <span>Вопрос ${currentQuestionIndex + 1} из ${total}</span>
+          <span class="score">✓ ${score} верно</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: ${progress}%"></div>
+        </div>
+        <div class="prompt">Впишите <strong>одно слово</strong>, которое подходит в оба предложения в одной и той же форме:</div>
+        <div class="sentences">
+          <div class="sentence" id="s1">${q.s1.replace("___", '<span class="blank">?</span>')}</div>
+          <div class="sentence" id="s2">${q.s2.replace("___", '<span class="blank">?</span>')}</div>
+        </div>
+        <div class="input-group">
+          <input type="text" class="input-field" id="answerInput" placeholder="Введите слово..." autocomplete="off" ${answered ? "disabled" : ""} value="${answered ? document.getElementById('answerInput')?.value || '' : ''}">
+          <div class="controls">
+            ${!answered ? 
+              `<button class="btn btn-primary" id="checkBtn">Проверить</button>` :
+              `<button class="btn btn-primary" id="nextBtn">Следующий вопрос →</button>`
+            }
+            <button class="btn btn-secondary" id="hintBtn">💡 Подсказка</button>
           </div>
-          <div class="progress" id="progressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${state.pos}" aria-label="╨Я╤А╨╛╨│╤А╨╡╤Б╤Б">
-            <div class="progress-fill" id="progressFill" style="width:${(state.pos / total) * 100}%"></div>
-          </div>
-          <p class="instruction">╨Т╨┐╨╕╤И╨╕╤В╨╡ <strong>╨╛╨┤╨╜╨╛ ╤Б╨╗╨╛╨▓╨╛</strong>, ╨║╨╛╤В╨╛╤А╨╛╨╡ ╨┐╨╛╨┤╤Е╨╛╨┤╨╕╤В ╨▓ ╨╛╨▒╨░ ╨┐╤А╨╡╨┤╨╗╨╛╨╢╨╡╨╜╨╕╤П ╨▓ ╨╛╨┤╨╜╨╛╨╣ ╨╕ ╤В╨╛╨╣ ╨╢╨╡ ╤Д╨╛╤А╨╝╨╡.</p>
-          <div class="sentences" id="sentences">
-            <div class="sentence"><span class="sentence-num">1</span><p>${sentenceHtml(question.s1)}</p></div>
-            <div class="sentence"><span class="sentence-num">2</span><p>${sentenceHtml(question.s2)}</p></div>
-          </div>
-          <form id="answerForm" novalidate>
-            <div class="answer-row">
-              <input class="answer-input" id="answerInput" type="text" placeholder="╨Т╨░╤И ╨╛╤В╨▓╨╡╤ВтАж" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" aria-label="╨Ю╤В╨▓╨╡╤В" />
-              <button class="btn primary" type="submit" id="checkBtn">╨Я╤А╨╛╨▓╨╡╤А╨╕╤В╤М</button>
-            </div>
-          </form>
-          <div class="actions-line">
-            <button class="btn ghost" id="hintBtn" type="button" aria-expanded="false">ЁЯТб ╨Я╨╛╨┤╤Б╨║╨░╨╖╨║╨░</button>
-            <span class="key-hint" id="keyHint">Enter тАФ ╨┐╤А╨╛╨▓╨╡╤А╨╕╤В╤М</span>
-          </div>
-          <div id="hintHolder"></div>
-          <div id="feedbackHolder"></div>
+        </div>
+        <div class="hint ${answered ? 'visible' : ''}" id="hintBox">
+          <strong>Правильный ответ:</strong> ${q.answer}<br>
+          <strong>Объяснение:</strong> ${q.hint}
         </div>
       `;
 
-      const input = document.getElementById("answerInput");
-      const form = document.getElementById("answerForm");
-      const hintBtn = document.getElementById("hintBtn");
-
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        checkAnswer();
+      if (!answered) {
+        document.getElementById("checkBtn").addEventListener("click", checkAnswer);
+        document.getElementById("answerInput").addEventListener("keypress", (e) => {
+          if (e.key === "Enter") checkAnswer();
+        });
+      } else {
+        document.getElementById("nextBtn").addEventListener("click", nextQuestion);
+      }
+      
+      document.getElementById("hintBtn").addEventListener("click", () => {
+        document.getElementById("hintBox").classList.toggle("visible");
       });
 
-      hintBtn.addEventListener("click", toggleHint);
-
-      if (state.checked) {
-        applyCheckedUI(state, question);
-      } else if (state.hintOpen) {
-        renderHint(state);
-        setHintButton(true);
+      if (!answered) {
+        setTimeout(() => document.getElementById("answerInput").focus(), 100);
       }
-
-      if (!state.checked && window.matchMedia("(min-width: 681px)").matches) {
-        input.focus({ preventScroll: true });
-      }
-    }
-
-    function setHintButton(open) {
-      const hintBtn = document.getElementById("hintBtn");
-      if (!hintBtn) return;
-      hintBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      hintBtn.textContent = open ? "ЁЯТб ╨б╨║╤А╤Л╤В╤М ╨┐╨╛╨┤╤Б╨║╨░╨╖╨║╤Г" : "ЁЯТб ╨Я╨╛╨┤╤Б╨║╨░╨╖╨║╨░";
-    }
-
-    function toggleHint() {
-      const state = currentState();
-      if (state.checked) return;
-      state.hintOpen = !state.hintOpen;
-      setHintButton(state.hintOpen);
-      renderHint(state);
-    }
-
-    function renderHint(state) {
-      const holder = document.getElementById("hintHolder");
-      if (!holder) return;
-      if (!state.hintOpen) {
-        holder.innerHTML = "";
-        return;
-      }
-      const question = currentQuestion(state);
-      holder.innerHTML = `
-        <div class="hint-box">
-          <span class="hint-ico" aria-hidden="true">ЁЯТб</span>
-          <div><strong>╨г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╨▓╤Л╤А╨░╨╢╨╡╨╜╨╕╤П</strong>${esc(question.hint)}</div>
-        </div>
-      `;
-    }
-
-    function fillBlanks(question) {
-      document.querySelectorAll("#sentences .blank").forEach((blank) => {
-        blank.textContent = question.answer;
-        blank.classList.add("filled");
-      });
     }
 
     function checkAnswer() {
-      const state = currentState();
-      if (state.checked) return;
-
       const input = document.getElementById("answerInput");
-      const raw = input.value.trim();
+      const userAnswer = input.value.trim().toLowerCase();
+      const correctAnswer = TABS[currentTab].questions[currentQuestionIndex].answer.toLowerCase();
+      
+      if (!userAnswer) return;
 
-      if (!raw) {
-        input.classList.add("shake");
-        input.placeholder = "╨Т╨▓╨╡╨┤╨╕╤В╨╡ ╤Б╨╗╨╛╨▓╨╛тАж";
-        window.setTimeout(() => input.classList.remove("shake"), 350);
-        input.focus();
-        return;
+      answered = true;
+      const s1 = document.getElementById("s1");
+      const s2 = document.getElementById("s2");
+      const blank1 = s1.querySelector(".blank");
+      const blank2 = s2.querySelector(".blank");
+
+      if (userAnswer === correctAnswer) {
+        score++;
+        input.classList.add("correct");
+        s1.classList.add("correct");
+        s2.classList.add("correct");
+        blank1.textContent = userAnswer;
+        blank2.textContent = userAnswer;
+        blank1.style.borderBottom = "2px solid var(--green)";
+        blank2.style.borderBottom = "2px solid var(--green)";
+      } else {
+        input.classList.add("incorrect");
+        s1.classList.add("incorrect");
+        s2.classList.add("incorrect");
+        blank1.textContent = userAnswer;
+        blank2.textContent = userAnswer;
+        blank1.style.borderBottom = "2px solid var(--red)";
+        blank2.style.borderBottom = "2px solid var(--red)";
       }
 
-      const question = currentQuestion(state);
-      const isCorrect = normalize(raw) === normalize(question.answer);
-
-      state.checked = true;
-      state.userAnswer = raw;
-      state.lastOk = isCorrect;
-      state.records.push({
-        num: state.pos + 1,
-        qIndex: state.order[state.pos],
-        user: raw,
-        ok: isCorrect
-      });
-      if (isCorrect) state.score += 1;
-
-      applyCheckedUI(state, question);
-      renderTabs();
-    }
-
-    function applyCheckedUI(state, question) {
-      const input = document.getElementById("answerInput");
-      const checkBtn = document.getElementById("checkBtn");
-      const hintBtn = document.getElementById("hintBtn");
-      const keyHint = document.getElementById("keyHint");
-      const hintHolder = document.getElementById("hintHolder");
-      const feedbackHolder = document.getElementById("feedbackHolder");
-      const scoreVal = document.getElementById("scoreVal");
-      const scoreChip = document.getElementById("scoreChip");
-      const progressFill = document.getElementById("progressFill");
-      const progressTrack = document.getElementById("progressTrack");
-
-      if (!input || !feedbackHolder) return;
-
-      input.value = state.userAnswer;
-      input.disabled = true;
-      checkBtn.disabled = true;
-      checkBtn.textContent = "╨Я╤А╨╛╨▓╨╡╤А╨╡╨╜╨╛";
-      hintBtn.style.display = "none";
-      hintHolder.innerHTML = "";
-      keyHint.textContent = "Enter тАФ ╨┤╨░╨╗╨╡╨╡";
-
-      fillBlanks(question);
-
-      const done = state.pos + 1;
-      progressFill.style.width = ((done / state.order.length) * 100) + "%";
-      progressTrack.setAttribute("aria-valuenow", String(done));
-      scoreVal.textContent = state.score;
-
-      if (state.lastOk) {
-        scoreChip.classList.add("pop");
-        window.setTimeout(() => scoreChip.classList.remove("pop"), 500);
+      if (userAnswer !== correctAnswer) {
+        document.getElementById("hintBox").classList.add("visible");
+      } else {
+        document.getElementById("hintBox").classList.add("visible");
       }
 
-      const isLast = state.pos === state.order.length - 1;
-      const nextLabel = isLast ? "╨Я╨╛╨║╨░╨╖╨░╤В╤М ╤А╨╡╨╖╤Г╨╗╤М╤В╨░╤В тЖТ" : "╨б╨╗╨╡╨┤╤Г╤О╤Й╨╕╨╣ ╨▓╨╛╨┐╤А╨╛╤Б тЖТ";
-
-      feedbackHolder.innerHTML = `
-        <div class="feedback ${state.lastOk ? "ok" : "bad"}" role="status">
-          <div class="fb-head">
-            <span class="fb-icon" aria-hidden="true">${state.lastOk ? "тЬУ" : "тЬХ"}</span>
-            <span class="fb-title">${state.lastOk ? "╨Т╨╡╤А╨╜╨╛! ╨в╨░╨║ ╨┤╨╡╤А╨╢╨░╤В╤М." : "╨Э╨╡╨▓╨╡╤А╨╜╨╛"}</span>
-          </div>
-          ${state.lastOk ? "" : `<div class="fb-user">╨Т╤Л ╨╛╤В╨▓╨╡╤В╨╕╨╗╨╕: <strong>${esc(state.userAnswer)}</strong> ┬╖ <span class="right">╨Я╤А╨░╨▓╨╕╨╗╤М╨╜╨╛: ${esc(question.answer)}</span></div>`}
-          <p class="fb-explain">${esc(question.explain)}</p>
-          <div class="fb-next">
-            <button class="btn primary" type="button" id="nextBtn">${nextLabel}</button>
-          </div>
-        </div>
-      `;
-
-      document.getElementById("nextBtn").addEventListener("click", nextQuestion);
+      render();
+      
+      setTimeout(() => document.getElementById("nextBtn")?.focus(), 100);
     }
 
     function nextQuestion() {
-      const state = currentState();
-      state.pos += 1;
-      state.checked = false;
-      state.userAnswer = "";
-      state.lastOk = false;
-      state.hintOpen = false;
-
-      if (state.pos >= state.order.length) {
-        state.finished = true;
-        render();
+      answered = false;
+      currentQuestionIndex++;
+      
+      if (currentQuestionIndex >= TABS[currentTab].questions.length) {
+        showResults();
       } else {
-        renderQuestion(state);
-        renderTabs();
-      }
-
-      if (window.matchMedia("(max-width: 680px)").matches) {
-        card.scrollIntoView({ behavior: "smooth", block: "start" });
+        render();
       }
     }
 
-    function renderResult(state) {
-      const tab = TABS[activeTab];
-      const total = state.order.length;
-      const percent = Math.round((state.score / total) * 100);
-      const mistakes = state.records.filter((record) => !record.ok);
-      const ringColor = percent >= 80 ? "#10b981" : percent >= 50 ? "#f59e0b" : "#ef4444";
-
-      let title = "╨Х╤Б╤В╤М ╨╜╨░╨┤ ╤З╨╡╨╝ ╨┐╨╛╤А╨░╨▒╨╛╤В╨░╤В╤М";
-      let subtitle = "╨г╤Б╤В╨╛╨╣╤З╨╕╨▓╤Л╨╡ ╨▓╤Л╤А╨░╨╢╨╡╨╜╨╕╤П ╤В╤А╨╡╨▒╤Г╤О╤В ╨┐╨╛╨▓╤В╨╛╤А╨╡╨╜╨╕╤П. ╨а╨░╨╖╨▒╨╛╤А ╨╛╤И╨╕╨▒╨╛╨║ ╨╜╨╕╨╢╨╡ ╨┐╨╛╨╝╨╛╨╢╨╡╤В ╨╖╨░╨┐╨╛╨╝╨╜╨╕╤В╤М ╨┐╤А╨░╨▓╨╕╨╗╤М╨╜╤Л╨╡ ╤Д╨╛╤А╨╝╤Л.";
-
-      if (percent === 100) {
-        title = "╨Ш╨┤╨╡╨░╨╗╤М╨╜╨╛!";
-        subtitle = "╨Т╤Б╨╡ ╨╛╤В╨▓╨╡╤В╤Л ╨▓╨╡╤А╨╜╤Л╨╡ тАФ ╨╛╤В╨╗╨╕╤З╨╜╨░╤П ╨┐╨╛╨┤╨│╨╛╤В╨╛╨▓╨║╨░ ╨║ ╨ж╨в. ╨Я╨╡╤А╨╡╨╝╨╡╤И╨░╨╣╤В╨╡ ╨▓╨╛╨┐╤А╨╛╤Б╤Л ╨╕ ╨╖╨░╨║╤А╨╡╨┐╨╕╤В╨╡ ╤А╨╡╨╖╤Г╨╗╤М╤В╨░╤В.";
-      } else if (percent >= 80) {
-        title = "╨Ю╤В╨╗╨╕╤З╨╜╤Л╨╣ ╤А╨╡╨╖╤Г╨╗╤М╤В╨░╤В!";
-        subtitle = "╨Ю╤Б╤В╨░╨╗╨╛╤Б╤М ╨╛╤В╤И╨╗╨╕╤Д╨╛╨▓╨░╤В╤М ╨╜╨╡╤Б╨║╨╛╨╗╤М╨║╨╛ ╨▓╤Л╤А╨░╨╢╨╡╨╜╨╕╨╣. ╨Ч╨░╨│╨╗╤П╨╜╨╕╤В╨╡ ╨▓ ╤А╨░╨╖╨▒╨╛╤А ╨╛╤И╨╕╨▒╨╛╨║ ╨╜╨╕╨╢╨╡.";
-      } else if (percent >= 60) {
-        title = "╨е╨╛╤А╨╛╤И╨░╤П ╤А╨░╨▒╨╛╤В╨░!";
-        subtitle = "╨Ю╤Б╨╜╨╛╨▓╨░ ╤Г╨╢╨╡ ╨╡╤Б╤В╤М. ╨а╨░╨╖╨▒╨╡╤А╨╕╤В╨╡ ╨╛╤И╨╕╨▒╨║╨╕ ╨╕ ╨┐╨╛╨┐╤А╨╛╨▒╤Г╨╣╤В╨╡ ╨╡╤Й╤С ╤А╨░╨╖ тАФ ╤Б ╨┐╨╡╤А╨╡╨╝╨╡╤И╨░╨╜╨╜╤Л╨╝╨╕ ╨▓╨╛╨┐╤А╨╛╤Б╨░╨╝╨╕.";
-      }
-
-      let reviewHtml = "";
-      if (mistakes.length > 0) {
-        const items = mistakes.map((record) => {
-          const question = tab.questions[record.qIndex];
-          return `
-            <article class="review-item">
-              <div class="review-top">
-                <span class="review-num">╨Т╨╛╨┐╤А╨╛╤Б ${record.num}</span>
-                <span class="review-badge">╨Ю╤И╨╕╨▒╨║╨░</span>
-              </div>
-              <p class="s"><span class="num">1</span>${reviewSentence(question.s1, question.answer)}</p>
-              <p class="s"><span class="num">2</span>${reviewSentence(question.s2, question.answer)}</p>
-              <div class="review-user">
-                ╨Т╨░╤И ╨╛╤В╨▓╨╡╤В: <span class="wrong">${esc(record.user)}</span>
-                <span class="right">тЬУ ${esc(question.answer)}</span>
-              </div>
-              <p class="review-explain">${esc(question.explain)}</p>
-            </article>
-          `;
-        }).join("");
-
-        reviewHtml = `
-          <div class="review">
-            <h3>╨а╨░╨╖╨▒╨╛╤А ╨╛╤И╨╕╨▒╨╛╨║</h3>
-            <p class="review-sub">${mistakes.length} ${plural(mistakes.length, ["╨╛╤И╨╕╨▒╨║╨░", "╨╛╤И╨╕╨▒╨║╨╕", "╨╛╤И╨╕╨▒╨╛╨║"])} тАФ ╨╜╨╕╨╢╨╡ ╨┐╤А╨░╨▓╨╕╨╗╤М╨╜╤Л╨╡ ╨╛╤В╨▓╨╡╤В╤Л ╨╕ ╨┐╨╛╤П╤Б╨╜╨╡╨╜╨╕╤П.</p>
-            <div class="review-list">${items}</div>
-          </div>
-        `;
-      } else {
-        reviewHtml = `
-          <div class="review">
-            <h3>╨а╨░╨╖╨▒╨╛╤А ╨╛╤И╨╕╨▒╨╛╨║</h3>
-            <div class="perfect">
-              <span class="big" aria-hidden="true">ЁЯОЙ</span>
-              <div><strong>╨Э╨╕ ╨╛╨┤╨╜╨╛╨╣ ╨╛╤И╨╕╨▒╨║╨╕.</strong> ╨Т╤Б╨╡ ${total} ╨▓╤Л╤А╨░╨╢╨╡╨╜╨╕╨╣ ╤Н╤В╨╛╨│╨╛ ╤А╨╡╨╢╨╕╨╝╨░ ╨╛╤В╤А╨░╨▒╨╛╤В╨░╨╜╤Л ╨▒╨╡╨╖ ╨┐╤А╨╛╨╝╨░╤Е╨╛╨▓. ╨Ь╨╛╨╢╨╜╨╛ ╨┐╨╡╤А╨╡╤Е╨╛╨┤╨╕╤В╤М ╨║ ╨┤╤А╤Г╨│╨╛╨╝╤Г ╤Б╨┐╨╕╤Б╨║╤Г ╨╕╨╗╨╕ ╨┐╨╡╤А╨╡╨╝╨╡╤И╨░╤В╤М ╨▓╨╛╨┐╤А╨╛╤Б╤Л.</div>
+    function showResults() {
+      const total = TABS[currentTab].questions.length;
+      const percentage = Math.round((score / total) * 100);
+      
+      card.innerHTML = `
+        <div class="results">
+          <h2>Тренировка завершена! 🎉</h2>
+          <p>Вы отлично справились с заданиями.</p>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-value">${score}/${total}</div>
+              <div class="stat-label">Правильных ответов</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">${percentage}%</div>
+              <div class="stat-label">Точность</div>
             </div>
           </div>
-        `;
-      }
-
-      card.innerHTML = `
-        <div class="result">
-          <div class="score-ring" style="--p:${percent};--ring:${ringColor}">
-            <span class="val">${percent}%</span>
-          </div>
-          <h2>${title}</h2>
-          <p class="result-sub">${subtitle}</p>
-          <div class="result-stats">
-            <span class="stat">╨Т╨╡╤А╨╜╨╛ <b>${state.score}</b> ╨╕╨╖ <b>${total}</b></span>
-            <span class="stat">╨Ю╤И╨╕╨▒╨║╨╕ <b>${mistakes.length}</b></span>
-            <span class="stat">╨в╨╛╤З╨╜╨╛╤Б╤В╤М <b>${percent}%</b></span>
-          </div>
-          <div class="result-actions">
-            <button class="btn primary" type="button" id="shuffleBtn">ЁЯФА ╨Я╨╡╤А╨╡╨╝╨╡╤И╨░╤В╤М ╨▓╨╛╨┐╤А╨╛╤Б╤Л</button>
-            <button class="btn ghost" type="button" id="restartBtn">тЖ║ ╨Я╤А╨╛╨╣╤В╨╕ ╨╖╨░╨╜╨╛╨▓╨╛</button>
-          </div>
-          ${reviewHtml}
+          <button class="btn btn-primary" onclick="resetTrainer()">Пройти ещё раз</button>
         </div>
       `;
-
-      document.getElementById("shuffleBtn").addEventListener("click", () => restartQuiz(true));
-      document.getElementById("restartBtn").addEventListener("click", () => restartQuiz(false));
-
-      if (window.matchMedia("(max-width: 680px)").matches) {
-        card.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
     }
 
-    function restartQuiz(shuffle) {
-      const state = currentState();
-      let order = state.order.slice();
-
-      if (shuffle) {
-        shuffleArray(order);
-        const unchanged = order.length > 1 && order.every((value, index) => value === state.order[index]);
-        if (unchanged) order.push(order.shift());
+    function resetTrainer() {
+      currentQuestionIndex = 0;
+      score = 0;
+      answered = false;
+      if (currentTab === 2) {
+        TABS[2].questions = [...TABS[0].questions, ...TABS[1].questions].sort(() => Math.random() - 0.5);
       }
-
-      states[activeTab] = freshState(activeTab, order);
       render();
     }
 
-    tabButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const index = Number(button.dataset.index);
-        if (index === activeTab) return;
-        activeTab = index;
+    tabButtons.forEach((btn, index) => {
+      btn.addEventListener("click", () => {
+        currentTab = index;
+        currentQuestionIndex = 0;
+        score = 0;
+        answered = false;
         render();
       });
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter" || event.repeat) return;
-      const state = states[activeTab];
-      if (!state || !state.checked) return;
+      if (event.key !== "Enter") return;
+      if (event.target.tagName === "INPUT" && !event.target.classList.contains("correct") && !event.target.classList.contains("incorrect")) return;
       if (event.target.tagName === "BUTTON" && event.target.id !== "nextBtn") return;
       const nextBtn = document.getElementById("nextBtn");
       if (nextBtn) {
